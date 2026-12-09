@@ -181,14 +181,14 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
     mask: linear-gradient(to right, transparent 0, #000 40%);
   }
   /* o desenho fica sempre abaixo do índice (que termina perto de 380px da janela) */
-  .toc-art svg {
+  .toc-art:not(.has-scene) svg {
     position: absolute; bottom: 0; width: auto;
     height: max(0px, min(calc(100% - 360px), 560px));
     right: max(0px, calc((100vw - 1080px) / 2 - 60px));
     -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
     mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
   }
-  .toc-art * { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .toc-art:not(.has-scene) * { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .toc-art .tl { stroke: var(--blue); }
   .toc-art .tg { stroke: var(--green); }
   .toc-art .tm { stroke: var(--border); }
@@ -198,24 +198,38 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .toc-art .tlf { fill: var(--blue); }
   .toc-art .tgf { fill: var(--green); }
   [data-theme="dark"] .toc-art { opacity: .45; }
-  /* versão com imagem: o branco do fundo some (multiply no claro, screen no escuro) */
-  /* imagem (fundo transparente) ocupando toda a lateral direita, do índice até a borda,
-     na altura toda da tela, sem distorcer (cover, ancorada à direita), fade da esquerda para a direita */
-  .toc-art.has-img { opacity: .75; -webkit-mask: none; mask: none; width: calc(max(1rem, (100vw - 1080px) / 2) + 330px); }
-  .toc-art img {
-    position: absolute; inset: 0; display: block;
-    width: 100%; height: 100%; object-fit: cover; object-position: right center;
-    -webkit-mask: linear-gradient(to right, transparent 0, #000 45%), linear-gradient(to bottom, transparent 0, #000 6%, #000 96%, transparent 100%);
+  /* cena "flat lay" (desenho próprio): coluna de objetos vistos de cima, ocupando toda a lateral direita,
+     na altura toda da tela, bem transparente para não roubar o foco; fade da esquerda para a direita */
+  .toc-art.has-scene {
+    --ka1: #dfeaf4; --ka2: #c3d8ea; --ka3: #6f9cc2; --kg1: #dfefe6; --kg2: #c2e0cf; --kg3: #7fb398;
+    --kw: #ffffff; --kln: #d6e0e4; --kcf: #b9c8d2; --ksh: #1e2a35;
+    opacity: .38; width: calc(max(1rem, (100vw - 1080px) / 2) + 330px);
+    -webkit-mask: linear-gradient(to right, transparent 0, #000 55%), linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
     -webkit-mask-composite: source-in;
-    mask: linear-gradient(to right, transparent 0, #000 45%), linear-gradient(to bottom, transparent 0, #000 6%, #000 96%, transparent 100%);
+    mask: linear-gradient(to right, transparent 0, #000 55%), linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
     mask-composite: intersect;
   }
+  .toc-art.has-scene svg { position: absolute; top: 2%; right: 1.5rem; width: calc(100% - 1.5rem); height: 96%; }
+  .toc-art .ka1 { fill: var(--ka1); } .toc-art .ka2 { fill: var(--ka2); }
+  .toc-art .kg1 { fill: var(--kg1); } .toc-art .kg2 { fill: var(--kg2); } .toc-art .kg3 { fill: var(--kg3); }
+  .toc-art .kw { fill: var(--kw); } .toc-art .kcf { fill: var(--kcf); }
+  .toc-art .ka3f { fill: var(--ka3); } .toc-art .kg3f { fill: var(--kg3); }
+  .toc-art .kline { stroke: var(--kln); stroke-width: 2; }
+  .toc-art .kline2 { fill: var(--kln); }
+  .toc-art .kroute { fill: none; stroke: var(--ka3); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 9; }
+  .toc-art .kroad { fill: none; stroke: var(--kw); stroke-width: 7; stroke-linecap: round; }
+  .toc-art .kfold { fill: var(--ksh); opacity: .05; }
+  .toc-art .kpath { fill: none; stroke: var(--ka3); stroke-width: 2.5; stroke-linejoin: round; }
+  .toc-art .ka2s { stroke: var(--ka2); stroke-width: 2; } .toc-art .kg2s { stroke: var(--kg2); stroke-width: 2; }
+  .toc-art .fs { flood-color: var(--ksh); flood-opacity: .1; }
+  [data-theme="dark"] .toc-art.has-scene {
+    --ka1: #3a5064; --ka2: #4b6a85; --ka3: #9cc4e8; --kg1: #375246; --kg2: #47695a; --kg3: #95d5b4;
+    --kw: #4a4f56; --kln: #5a6068; --kcf: #2a2d31; --ksh: #000000;
+    opacity: .3;
+  }
+  [data-theme="dark"] .toc-art .fs { flood-opacity: .45; }
   /* halo no texto do índice para ler bem sobre a imagem */
   .has-toc .toc p, .has-toc .toc a { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 2px var(--bg); }
-  .toc-art .ta-dark { display: none; }
-  [data-theme="dark"] .toc-art .ta-light { display: none; }
-  [data-theme="dark"] .toc-art .ta-dark { display: block; }
-  [data-theme="dark"] .toc-art.has-img { opacity: .5; }
   [data-theme="dark"] .toc-art .tm { stroke: #474a50; }
 }
 

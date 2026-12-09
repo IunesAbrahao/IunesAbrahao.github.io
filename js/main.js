@@ -268,6 +268,45 @@
     show(0);
   }
 
+  /* ---------- Cenas "flat lay" atrás do índice (desenho próprio, cores em css/effects.css) ---------- */
+  function flatLay(key) {
+    var pin = function (x, y, c) {
+      return '<g transform="translate(' + x + ' ' + y + ')" filter="url(#fsh)"><path class="' + c + '" d="M0 0C-5-9-15-18-15-29A15 15 0 0 1 15-29C15-18 5-9 0 0Z"/><circle class="kw" cy="-29" r="5.5"/></g>';
+    };
+    if (key === "ca-route") {
+      // mapa dobrado: quarteirões em grade, ruas brancas entre eles
+      var blocks = "", cols = [10, 38, 76, 104, 143, 171], rows = [12, 46, 80, 114], tone = ["ka1", "kg1", "ka1", "ka2", "kg1", "ka1", "kg2"];
+      cols.forEach(function (x, i) { rows.forEach(function (y, j) {
+        blocks += '<rect class="' + tone[(i * 3 + j * 2) % tone.length] + '" x="' + x + '" y="' + y + '" width="22" height="26" rx="3"/>';
+      }); });
+      return '' +
+        // rota pontilhada ligando os pinos até a van
+        '<path class="kroute" d="M105 104Q105 128 150 120T205 140Q205 164 160 165T115 186Q115 210 150 222"/>' +
+        pin(105, 98, "ka2") + pin(205, 134, "kg2") + pin(115, 180, "kg3") +
+        // van vista de cima
+        '<g filter="url(#fsh)"><rect class="kg1" x="122" y="226" width="56" height="92" rx="12"/>' +
+        '<rect class="kg2" x="129" y="236" width="42" height="52" rx="6"/><rect class="ka1" x="129" y="296" width="42" height="14" rx="4"/>' +
+        '<rect class="kg2" x="116" y="292" width="7" height="6" rx="2"/><rect class="kg2" x="177" y="292" width="7" height="6" rx="2"/></g>' +
+        // mapa dobrado
+        '<g transform="translate(50 352)" filter="url(#fsh)"><rect class="kw" width="200" height="152" rx="4"/>' + blocks +
+        '<path class="kroad" d="M8 150L70 92M110 150L190 70"/>' +
+        '<rect class="kfold" x="66" width="67" height="152"/></g>' +
+        // celular com a rota no mapa
+        '<g transform="translate(60 548)" filter="url(#fsh)"><rect class="kw kline" width="180" height="104" rx="16"/>' +
+        '<rect class="ka1" x="16" y="10" width="150" height="84" rx="6"/>' +
+        '<rect class="kg1" x="24" y="16" width="34" height="26" rx="3"/><rect class="kw" x="64" y="16" width="44" height="26" rx="3"/><rect class="kg1" x="128" y="56" width="30" height="30" rx="3"/>' +
+        '<rect class="kw" x="24" y="52" width="40" height="34" rx="3"/><rect class="kg1" x="114" y="16" width="44" height="30" rx="3"/>' +
+        '<path class="kpath" d="M42 30H86V64H122L146 76"/><circle class="ka3f" cx="42" cy="30" r="4.5"/><circle class="kg3f" cx="146" cy="76" r="4.5"/>' +
+        '<rect class="kline2" x="5" y="40" width="3" height="24" rx="1.5"/></g>' +
+        // caixas empilhadas com fita
+        '<g transform="translate(75 690)" filter="url(#fsh)"><rect class="ka1" width="150" height="82" rx="6"/><rect class="kw" x="63" width="24" height="82"/><path class="ka1" d="M63 82L75 70L87 82Z"/><path class="ka2s" d="M0 6H150"/></g>' +
+        '<g transform="translate(75 784)" filter="url(#fsh)"><rect class="kg1" width="150" height="82" rx="6"/><rect class="kw" x="63" width="24" height="82"/><path class="kg1" d="M63 82L75 70L87 82Z"/><path class="kg2s" d="M0 6H150"/></g>' +
+        // xícara
+        '<g transform="translate(150 930)" filter="url(#fsh)"><rect class="kw" x="34" y="-7" width="22" height="14" rx="7"/><circle class="kw" r="40"/><circle class="kcf" r="30"/></g>';
+    }
+    return "";
+  }
+
   /* ---------- Páginas de case: ilustração estática atrás do índice ---------- */
   function addTocArt() {
     var art = $(".case-art");
@@ -333,13 +372,13 @@
     var box = document.createElement("div");
     box.className = "toc-art";
     box.setAttribute("aria-hidden", "true");
-    /* cases com imagem própria usam a imagem; os demais ficam com o desenho */
-    var photos = { "ca-route": "../img/toc-roteirizacao-2.webp" };
-    if (photos[key]) {
-      box.classList.add("has-img");
-      /* duas versões: a clara (fundo transparente) e a do modo noturno (cores claras, sombra escura) */
-      box.innerHTML = '<img class="ta-light" src="' + photos[key] + '" alt="" decoding="async">' +
-        '<img class="ta-dark" src="' + photos[key].replace(".webp", "-escuro.webp") + '" alt="" decoding="async">';
+    /* cases com cena "flat lay" (objetos vistos de cima numa coluna vertical, azul e verde pastel) */
+    var flat = flatLay(key);
+    if (flat) {
+      box.classList.add("has-scene");
+      box.innerHTML = '<svg viewBox="0 0 300 1000" preserveAspectRatio="xMaxYMid meet" focusable="false">' +
+        '<defs><filter id="fsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow class="fs" dx="3" dy="7" stdDeviation="6"/></filter></defs>' +
+        flat + "</svg>";
     } else {
       box.innerHTML = '<svg viewBox="0 360 340 540" preserveAspectRatio="xMaxYMax meet" focusable="false">' + scenes[key] + "</svg>";
     }
