@@ -304,6 +304,108 @@
         // xícara
         '<g transform="translate(150 930)" filter="url(#fsh)"><rect class="kw" x="34" y="-7" width="22" height="14" rx="7"/><circle class="kw" r="40"/><circle class="kcf" r="30"/></g>';
     }
+    // linhas de "texto" (sem letras): n linhas a partir de x,y
+    var lines = function (x, y, ws, gap, cls) {
+      return ws.map(function (w, i) { return '<path class="' + cls + '" d="M' + x + " " + (y + i * gap) + "h" + w + '"/>'; }).join("");
+    };
+    var g = function (t, inner) { return '<g transform="translate(' + t + ')" filter="url(#fsh)">' + inner + "</g>"; };
+    if (key === "ca-ai") {
+      var docs = "";
+      [[95, 420, -8, "ka2l"], [120, 470, 4, "kg2l"], [100, 525, -3, "ka2l"]].forEach(function (d) {
+        docs += '<g transform="translate(' + d[0] + " " + d[1] + ") rotate(" + d[2] + ')" filter="url(#fsh)"><rect class="kw kline" width="105" height="130" rx="6"/>' +
+          lines(16, 24, [70, 60, 72, 48, 64], 18, d[3]) + "</g>";
+      });
+      var folder = function (x, y, c) { return g(x + " " + y, '<path class="' + c + '" d="M0 8a6 6 0 0 1 6-6h22l8 8h36a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z"/>'); };
+      return '' +
+        // robô
+        g("0 0", '<path class="kls" d="M150 58V40"/><circle class="kg3f" cx="150" cy="36" r="6"/>' +
+          '<rect class="kw kline" x="108" y="58" width="84" height="64" rx="20"/><rect class="ka1" x="120" y="72" width="60" height="36" rx="12"/>' +
+          '<circle class="ka3f" cx="137" cy="90" r="5"/><circle class="ka3f" cx="163" cy="90" r="5"/>' +
+          '<rect class="ka1" x="120" y="128" width="60" height="50" rx="14"/><circle class="kg2" cx="138" cy="152" r="5"/><circle class="ka2" cx="150" cy="152" r="5"/><circle class="kg2" cx="162" cy="152" r="5"/>') +
+        // notebook aberto visto de cima
+        g("0 0", '<rect class="kw kline" x="70" y="215" width="160" height="96" rx="10"/><rect class="ka1" x="80" y="225" width="140" height="76" rx="4"/>' +
+          lines(94, 244, [70, 96, 54], 16, "kg2l") +
+          '<rect class="kw kline" x="66" y="314" width="168" height="76" rx="10"/><rect class="kln2" x="82" y="326" width="136" height="32" rx="4"/><rect class="kln2" x="128" y="364" width="44" height="18" rx="4"/>') +
+        // documentos em cascata
+        docs +
+        // selo de concluído
+        g("0 0", '<circle class="kg1" cx="150" cy="712" r="28"/><path class="kg3s" d="M137 712l9 9 17-18"/>') +
+        // pastas (os tipos de documento)
+        folder(68, 770, "ka1") + folder(158, 770, "kg1") + folder(68, 850, "kg2") + folder(158, 850, "ka2") +
+        // ampulheta e canetas
+        g("0 0", '<path class="kw kline" d="M98 936h36M98 990h36"/><path class="ka1" d="M102 940h28c0 14-10 18-14 23 4 5 14 9 14 23h-28c0-14 10-18 14-23-4-5-14-9-14-23Z"/>') +
+        g("0 0", '<path class="ka3s" d="M168 936v52"/><path class="kg3s" d="M186 936v52"/><path class="kls" d="M204 936v52"/>');
+    }
+    if (key === "ca-banner") {
+      var cp = function (y, c) { return '<circle class="' + c + '" cx="118" cy="' + y + '" r="7"/>'; };
+      return '' +
+        // celular com a tela de rastreio e o banner no topo
+        g("0 0", '<rect class="kw kline" x="88" y="40" width="124" height="330" rx="22"/><rect class="kln2" x="132" y="52" width="36" height="6" rx="3"/>' +
+          '<rect class="kg1" x="102" y="74" width="96" height="62" rx="10"/>' + lines(114, 94, [52, 36], 16, "kg3s") + '<circle class="kg3f" cx="182" cy="102" r="7"/>' +
+          '<path class="kroute" d="M118 168V318"/>' + cp(168, "ka3f") + cp(218, "ka3f") + cp(268, "ka2") + cp(318, "kln2") +
+          lines(136, 168, [50], 0, "kls") + lines(136, 218, [40], 0, "kls") + lines(136, 268, [54], 0, "kls") + lines(136, 318, [34], 0, "kls")) +
+        // caminhão visto de cima
+        g("0 0", '<rect class="ka1" x="118" y="404" width="64" height="92" rx="8"/><rect class="kg1" x="122" y="500" width="56" height="36" rx="10"/><rect class="ka2" x="128" y="524" width="44" height="8" rx="3"/>' +
+          '<rect class="kg2" x="114" y="510" width="6" height="6" rx="2"/><rect class="kg2" x="180" y="510" width="6" height="6" rx="2"/>') +
+        // caixas
+        g("0 0", '<rect class="ka1" x="78" y="580" width="78" height="78" rx="6"/><rect class="kw" x="107" y="580" width="20" height="78"/>') +
+        g("0 0", '<rect class="kg1" x="164" y="590" width="64" height="64" rx="6"/><rect class="kw" x="164" y="614" width="64" height="16"/>') +
+        g("0 0", '<rect class="kg1" x="104" y="670" width="92" height="70" rx="6"/><rect class="kw" x="140" y="670" width="20" height="70"/>') +
+        // sacola de compras
+        g("0 0", '<path class="kg3s" d="M132 790v-14a18 18 0 0 1 36 0v14"/><path class="kg1" d="M106 790h88l-8 96h-72Z"/><circle class="kw" cx="132" cy="806" r="4"/><circle class="kw" cx="168" cy="806" r="4"/>') +
+        // selo de "subiu"
+        g("0 0", '<circle class="kg1" cx="150" cy="940" r="30"/><path class="kg3s" d="M150 956v-32M137 936l13-13 13 13"/>');
+    }
+    if (key === "ca-globe") {
+      var bubble = function (x, y, c, flip) {
+        return g(x + " " + y, '<path class="' + c + '" d="M0 12A12 12 0 0 1 12 0h76a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12H' + (flip ? "70l-10 12V54" : "36L24 66V54") + 'H12A12 12 0 0 1 0 42Z"/>' +
+          lines(18, 20, [56, 36], 14, flip ? "kg2l" : "ka2l"));
+      };
+      return '' +
+        // avião de papel e trilha
+        '<path class="kroute" d="M70 150C70 110 120 120 150 100S190 70 200 74"/>' +
+        g("0 0", '<path class="kw kline" d="M196 50l44 30-46 14-6 22-8-26Z"/><path class="kls" d="M188 116l52-36"/>') +
+        // balões de conversa (idiomas)
+        bubble(60, 170, "ka1") + bubble(150, 214, "kg1", true) + bubble(80, 268, "ka2") +
+        // globo de mesa visto de cima
+        g("0 0", '<circle class="kw kline" cx="150" cy="450" r="96"/><circle class="ka1" cx="150" cy="450" r="84"/>' +
+          '<path class="kg2" d="M100 410c14-20 46-22 56-6s-6 34-24 30-44-6-32-24ZM166 448c18-10 44 2 42 22s-28 36-40 22-18-34-2-44ZM108 474c12-4 22 8 16 22s-26 12-16-22Z"/>' +
+          '<path class="kln3" d="M66 450h168M150 366v168"/>') +
+        // passaporte
+        g("0 0", '<rect class="ka2" x="98" y="580" width="104" height="138" rx="8"/><circle class="kws" cx="150" cy="636" r="22"/><path class="kws" d="M128 636h44M150 614c-10 12-10 32 0 44 10-12 10-32 0-44"/>' + lines(124, 690, [52], 0, "kws")) +
+        // cartão-postal e envelope
+        g("0 0", '<g transform="rotate(-6 120 790)"><rect class="kw kline" x="62" y="752" width="112" height="76" rx="4"/><rect class="kg1" x="146" y="760" width="20" height="24" rx="2"/>' + lines(74, 800, [50, 40], 12, "kls") + "</g>") +
+        g("0 0", '<g transform="rotate(5 196 812)"><rect class="kw kline" x="150" y="780" width="96" height="64" rx="4"/><path class="kls" d="M150 782l48 34 48-34"/></g>') +
+        // calendário (semanas do projeto)
+        g("0 0", (function () {
+          var s = '<rect class="kw kline" x="92" y="880" width="116" height="96" rx="8"/><rect class="ka2" x="92" y="880" width="116" height="22" rx="8"/><rect class="ka2" x="92" y="892" width="116" height="10"/>';
+          for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) s += '<rect class="' + ((r * 5 + c) < 11 ? ((r + c) % 2 ? "kg1" : "ka1") : "kln2") + '" x="' + (102 + c * 20) + '" y="' + (912 + r * 20) + '" width="14" height="14" rx="3"/>';
+          return s;
+        })());
+    }
+    if (key === "ca-brand") {
+      var sw = "";
+      [[-26, "ka1"], [-13, "kg1"], [0, "ka2"], [13, "kg2"], [26, "kw"]].forEach(function (s) {
+        sw += '<g transform="rotate(' + s[0] + ' 150 320)"><rect class="' + s[1] + ' kline" x="128" y="70" width="44" height="250" rx="10"/><circle class="kw" cx="150" cy="96" r="10"/></g>';
+      });
+      return '' +
+        // leque de cartelas de cor
+        '<g filter="url(#fsh)">' + sw + '<circle class="kw kline" cx="150" cy="306" r="8"/></g>' +
+        // fichas de cor
+        g("0 0", '<circle class="ka1" cx="86" cy="384" r="15"/><circle class="ka2" cx="118" cy="384" r="15"/><circle class="kg1" cx="150" cy="384" r="15"/><circle class="kg2" cx="182" cy="384" r="15"/><circle class="kg3" cx="214" cy="384" r="15"/>') +
+        // tablet com o sistema personalizado
+        g("0 0", '<rect class="kw kline" x="62" y="432" width="176" height="250" rx="16"/><rect class="ka2" x="74" y="446" width="152" height="34" rx="6"/><circle class="kw" cx="92" cy="463" r="9"/>' +
+          lines(110, 463, [50], 0, "kws") +
+          '<rect class="kg1" x="86" y="580" width="22" height="80" rx="4"/><rect class="kg2" x="118" y="550" width="22" height="110" rx="4"/><rect class="ka1" x="150" y="600" width="22" height="60" rx="4"/><rect class="kg2" x="182" y="530" width="22" height="130" rx="4"/>' +
+          lines(86, 500, [110, 80], 16, "kls")) +
+        // cadeado e chave (controle de acesso)
+        g("0 0", '<path class="kls4" d="M102 760v-16a20 20 0 0 1 40 0v16"/><rect class="kg1" x="92" y="758" width="60" height="52" rx="10"/><circle class="kg3f" cx="122" cy="780" r="6"/><path class="kg3s" d="M122 784v10"/>') +
+        g("0 0", '<circle class="ka2" cx="192" cy="770" r="16"/><circle class="kw" cx="192" cy="770" r="6"/><path class="ka2s4" d="M192 786v40M192 806h10M192 818h8"/>') +
+        // crachás de perfil
+        g("0 0", '<rect class="ka1" x="70" y="880" width="48" height="66" rx="8"/><circle class="kw" cx="94" cy="904" r="9"/>' + lines(82, 926, [24], 0, "kws")) +
+        g("0 0", '<rect class="kg1" x="126" y="872" width="48" height="66" rx="8"/><circle class="kw" cx="150" cy="896" r="9"/>' + lines(138, 918, [24], 0, "kws")) +
+        g("0 0", '<rect class="kw kline" x="182" y="880" width="48" height="66" rx="8"/><circle class="ka1" cx="206" cy="904" r="9"/>' + lines(194, 926, [24], 0, "kls"));
+    }
     return "";
   }
 

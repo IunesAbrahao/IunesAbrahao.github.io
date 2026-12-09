@@ -221,6 +221,17 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .toc-art .kfold { fill: var(--ksh); opacity: .05; }
   .toc-art .kpath { fill: none; stroke: var(--ka3); stroke-width: 2.5; stroke-linejoin: round; }
   .toc-art .ka2s { stroke: var(--ka2); stroke-width: 2; } .toc-art .kg2s { stroke: var(--kg2); stroke-width: 2; }
+  /* traços das cenas: sem preenchimento, pontas arredondadas */
+  .toc-art :is(.ka2l, .kg2l, .kls, .kls4, .kln3, .ka3s, .kg3s, .kws, .ka2s4) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .toc-art .ka2l { stroke: var(--ka2); stroke-width: 5; } .toc-art .kg2l { stroke: var(--kg2); stroke-width: 5; }
+  .toc-art .kls { stroke: var(--kln); stroke-width: 5; }
+  .toc-art .kls4 { stroke: var(--kln); stroke-width: 8; }
+  .toc-art .kln2 { fill: var(--kln); }
+  .toc-art .kln3 { stroke: var(--kln); stroke-width: 2; opacity: .7; }
+  .toc-art .ka3s { stroke: var(--ka3); stroke-width: 5; }
+  .toc-art .kg3s { stroke: var(--kg3); stroke-width: 5; }
+  .toc-art .kws { stroke: var(--kw); stroke-width: 4; }
+  .toc-art .ka2s4 { stroke: var(--ka2); stroke-width: 7; }
   .toc-art .fs { flood-color: var(--ksh); flood-opacity: .1; }
   [data-theme="dark"] .toc-art.has-scene {
     --ka1: #3a5064; --ka2: #4b6a85; --ka3: #9cc4e8; --kg1: #375246; --kg2: #47695a; --kg3: #95d5b4;
