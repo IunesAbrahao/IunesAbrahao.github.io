@@ -241,17 +241,23 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 #trajetoria { position: relative; isolation: isolate; }
 #trajetoria::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: 0; left: 0; width: min(62%, 820px); height: min(100%, 980px);
-  background: url(../img/ia-miniaturas.webp) 50% 18% / cover no-repeat;
+  /* fixa na tela (background-attachment: fixed): a foto fica parada à esquerda enquanto a seção rola */
+  top: 0; bottom: 0; left: 0; width: min(80vh, 62%);
+  background: url(../img/ia-miniaturas.webp) left 56px / auto calc(100vh - 56px) no-repeat fixed;
   opacity: .32;
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 45%), linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 45%), linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to left, transparent 0%, #000 45%), linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to left, transparent 0%, #000 45%), linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
           mask-composite: intersect;
 }
 [data-theme="dark"] #trajetoria::before { opacity: .27; filter: saturate(.85); }
 @media (max-width: 879px) {
-  #trajetoria::before { width: 100%; height: 620px; opacity: .2; background-position: 50% 15%; }
+  #trajetoria::before {
+    bottom: auto; width: 100%; height: 620px; opacity: .2;
+    background: url(../img/ia-miniaturas.webp) 50% 15% / cover no-repeat scroll;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
   [data-theme="dark"] #trajetoria::before { opacity: .18; }
 }
 @media print { #trajetoria::before { display: none; } }
