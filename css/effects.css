@@ -199,3 +199,38 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .progress, .to-top, .toc, .filters, .story-panel { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* =========================================================
+   RESPONSIVIDADE: grades com número de colunas por faixa de tela
+   (evita card sozinho na última linha e textos espremidos)
+   ========================================================= */
+.stats, .cards, .steps, .principles, .roles { grid-template-columns: 1fr; }
+.stat .num { font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.75rem); }
+@media (min-width: 560px) {
+  .stats, .cards, .steps, .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 860px) {
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .stats, .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Hero: foto ao lado do texto já em telas médias, menor */
+@media (min-width: 640px) and (max-width: 819px) {
+  .hero-grid { grid-template-columns: 1fr 170px; }
+  .hero-grid .photo { width: 170px; }
+}
+@media (max-width: 639px) {
+  .hero-grid .photo { width: 150px; order: -1; margin-inline: 0; }
+  .hero { padding-top: 2rem; }
+  section { padding: 2.75rem 0; }
+  .btns .btn { flex: 1 1 calc(50% - .65rem); }
+  .contact { padding: 1.5rem 1rem; }
+  .summary { padding: 1rem; }
+}
+/* Topo: em telas médias o menu fica mais compacto */
+@media (min-width: 721px) and (max-width: 900px) {
+  .topnav { gap: .75rem; font-size: .88rem; }
+}

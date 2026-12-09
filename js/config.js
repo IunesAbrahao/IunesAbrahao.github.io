@@ -3,7 +3,7 @@
    Exemplo de formato: "5511900000000"
    Enquanto estiver vazio, os botões de WhatsApp ficam escondidos.
    ========================================================= */
-var WHATSAPP = "";
+var WHATSAPP = "5511945264153";
 
 /* Mensagem que já aparece escrita quando a pessoa abre o WhatsApp */
 var WHATSAPP_MSG = "Olá, Iunes! Vi seu portfólio e gostaria de conversar.";

@@ -79,41 +79,48 @@
   <div class="wrap">
     <p class="eyebrow reveal">Resultados</p>
     <h2 id="t-resultados" class="reveal">O que mudou com o meu trabalho de produto</h2>
-    <p class="lead reveal">Passe o mouse ou toque em um número para ver o contexto.</p>
+    <p class="lead reveal">Antes e depois de cada entrega. Passe o mouse ou toque em um card para ver o contexto.</p>
+    <p class="stats-legend reveal" aria-hidden="true"><span><i style="background:var(--c-before)"></i>Antes</span><span><i style="background:var(--c-after)"></i>Depois</span><span><i style="background:repeating-linear-gradient(135deg,var(--c-before) 0 3px,transparent 3px 6px)"></i>Faixa (2~3 h)</span></p>
     <div class="stats stagger">
       <button type="button" class="stat" aria-expanded="false">
         <span class="num">35% → <span data-from="35" data-to="65">65</span>%</span>
         <span class="label">adoção da nova tela de roteirização</span>
+        <span class="mini" aria-hidden="true"><span class="bar-row"><span class="bl">Antes</span><span class="track"><span class="bar b0" style="--w:35%"></span></span><span class="bv">35%</span></span><span class="bar-row"><span class="bl">Depois</span><span class="track"><span class="bar b1" style="--w:65%"></span></span><span class="bv">65%</span></span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Case 1 · Roteirização</strong>Medido de jul/2025 a jul/2026, entre os usuários dos clientes ativos.</span>
       </button>
       <button type="button" class="stat" aria-expanded="false">
         <span class="num">~3 h → <span data-from="180" data-to="5">5</span> min</span>
         <span class="label">tempo médio de gestão de rotas</span>
+        <span class="mini" aria-hidden="true"><span class="bar-row"><span class="bl">Antes</span><span class="track"><span class="bar b0" style="--w:100%"></span></span><span class="bv">~3 h</span></span><span class="bar-row"><span class="bl">Depois</span><span class="track"><span class="bar b1" style="--w:2.8%"></span></span><span class="bv">5 min</span></span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Case 1 · Roteirização</strong>Média relatada por cerca de 30 clientes depois da nova tela: entregas no mapa e rotas em poucos cliques.</span>
       </button>
       <button type="button" class="stat" aria-expanded="false">
         <span class="num">−<span data-from="0" data-to="30">30</span>%</span>
         <span class="label">no custo de combustível e no tempo das rotas</span>
+        <span class="mini" aria-hidden="true"><span class="bar-row"><span class="bl">Antes</span><span class="track"><span class="bar b0" style="--w:100%"></span></span><span class="bv">100%</span></span><span class="bar-row"><span class="bl">Depois</span><span class="track"><span class="bar b1" style="--w:70%"></span></span><span class="bv">70%</span></span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Case 1 · Roteirização</strong>Redução média de 30% no combustível e de 30% no tempo das rotas, relatada por cerca de 30 clientes.</span>
       </button>
       <button type="button" class="stat" aria-expanded="false">
         <span class="num"><span data-from="53" data-to="30">30</span>%</span>
         <span class="label">churn anual de clientes (era 53%)</span>
+        <span class="mini" aria-hidden="true"><span class="bar-row"><span class="bl">2025</span><span class="track"><span class="bar b0" style="--w:53%"></span></span><span class="bv">53%</span></span><span class="bar-row"><span class="bl">2026</span><span class="track"><span class="bar b1" style="--w:30%"></span></span><span class="bv">30%</span></span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Case 5 · Personalização e acesso</strong>Comparação de fev a set de 2025 com fev a set de 2026, por clientes ativos. Associado à personalização e aos grupos de acesso, junto das demais melhorias.</span>
       </button>
       <button type="button" class="stat" aria-expanded="false">
-        <span class="num">2–3 h → min</span>
+        <span class="num">2~3 h → 20 min</span>
         <span class="label">para escrever documentação</span>
+        <span class="mini" aria-hidden="true"><span class="bar-row"><span class="bl">Antes</span><span class="track"><span class="rng" style="--w:100%"></span><span class="bar b0" style="--w:67%"></span></span><span class="bv">2~3 h</span></span><span class="bar-row"><span class="bl">Depois</span><span class="track"><span class="bar b1" style="--w:11%"></span></span><span class="bv">20 min</span></span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Case 2 · Agente de IA</strong>Um GPT com as regras de negócio gera histórias, especificações, testes e release notes, e aponta lacunas.</span>
       </button>
       <button type="button" class="stat" aria-expanded="false">
         <span class="num">−<span data-from="0" data-to="2">2</span> h</span>
         <span class="label">de trabalho manual por gestor</span>
+        <span class="mini erps" aria-hidden="true"><span>SSW</span><span>Sankhya</span><span>Omie</span></span>
         <span class="hint">Ver contexto</span>
         <span class="detail"><strong>Integrações</strong>Integração com os ERPs SSW, Sankhya e Omie.</span>
       </button>
@@ -143,11 +150,12 @@
         <p class="result">Adoção 35% → 65% · rotas de ~3 h para 5 min</p>
         <a class="more" href="cases/roteirizacao.html">Ler case (2 min) →</a>
       </article>
-      <article class="card" data-tags="ia">
+      <article class="card has-img" data-tags="ia">
+        <img class="card-img" src="img/ia-miniaturas.webp" alt="Foto de Iunes Abrahão Filho cercado de miniaturas de si mesmo, geradas com IA, em poses diferentes" width="900" height="1200" loading="lazy">
         <span class="tag">IA aplicada</span>
         <h3>Agente de IA para documentação</h3>
         <p>Um GPT que conhece as regras de negócio, escreve histórias, especificações, casos de teste e release notes, e aponta lacunas antes de o documento chegar ao time.</p>
-        <p class="result">De 2–3 h para minutos · adotado por outro PO</p>
+        <p class="result">De 2~3 h para 20 min · adotado por outro PO</p>
         <a class="more" href="cases/agente-ia.html">Ler case (2 min) →</a>
       </article>
       <article class="card" data-tags="dados crescimento">

@@ -22,7 +22,7 @@
       tb.textContent = dark ? "☀" : "☾";
       tb.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
       tb.title = tb.getAttribute("aria-label");
-      if (themeMeta) themeMeta.setAttribute("content", dark ? "#0f1720" : "#f6f9f8");
+      if (themeMeta) themeMeta.setAttribute("content", dark ? "#141517" : "#f6f9f8");
     };
     tb.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -105,6 +105,14 @@
     });
   }, { threshold: 0.6 });
   $$("[data-to]").forEach(function (el) { countIO.observe(el); });
+
+  /* ---------- Mini gráficos: as barras crescem ao aparecer ---------- */
+  var drawIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("drawn"); drawIO.unobserve(e.target); }
+    });
+  }, { threshold: 0.25 });
+  $$(".stats").forEach(function (el) { drawIO.observe(el); });
 
   /* ---------- Cartões de número: toque abre o detalhe (celular) ---------- */
   $$("button.stat").forEach(function (btn) {
