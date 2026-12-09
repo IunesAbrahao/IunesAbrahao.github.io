@@ -172,6 +172,20 @@
   }, { threshold: 0.25 });
   $$(".stats").forEach(function (el) { drawIO.observe(el); });
 
+  /* ---------- Fundo animado dos resultados: pausa fora da tela e segue o mouse de leve ---------- */
+  $$(".res-art").forEach(function (art) {
+    var sec = art.parentElement;
+    new IntersectionObserver(function (en) {
+      art.classList.toggle("paused", !en[0].isIntersecting);
+    }).observe(sec);
+    if (reduce || !window.matchMedia("(hover: hover)").matches) return;
+    sec.addEventListener("mousemove", function (e) {
+      var r = sec.getBoundingClientRect();
+      art.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      art.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    sec.addEventListener("mouseleave", function () { art.style.setProperty("--mx", 0); art.style.setProperty("--my", 0); });
+  });
   /* ---------- Cartões de número: toque abre o detalhe (celular) ---------- */
   $$("button.stat").forEach(function (btn) {
     btn.addEventListener("click", function () {

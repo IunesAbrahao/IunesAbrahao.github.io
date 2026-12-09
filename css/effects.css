@@ -325,3 +325,65 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 }
 @media (max-width: 479px) { .hero-grid .photo { height: 240px; } }
 @media print { .hero-grid .photo { position: static; width: 160px; height: auto; -webkit-mask-image: none; mask-image: none; } }
+/* =========================================================
+   RESULTADOS: fundo animado de gráficos subindo, em loop lento
+   (desenho em SVG no index.html; segue o padrão das imagens laterais)
+   ========================================================= */
+#resultados.has-art { position: relative; isolation: isolate; }
+.res-art {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; left: 0; width: 62%; opacity: .55;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14%), linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 200px), transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to left, transparent 0, #000 14%), linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 200px), transparent 100%);
+          mask-composite: intersect;
+}
+.res-art svg { width: 100%; height: 100%; display: block; }
+[data-theme="dark"] .res-art { opacity: .42; }
+/* camadas que se movem levemente com o mouse (profundidade) */
+.ra-layer { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.ra-back  { transform: translate(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -6px)); }
+.ra-mid   { transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px)); }
+.ra-front { transform: translate(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 14px)); }
+.ra-grid line { stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 1.5; stroke-dasharray: 6 8; }
+.ra-base { stroke: color-mix(in srgb, var(--text) 25%, transparent); stroke-width: 3; stroke-linecap: round; }
+.ra-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.ra-bar.b0 { fill: color-mix(in srgb, var(--c-before) 70%, var(--bg)); }
+.ra-bar.b1 { fill: color-mix(in srgb, var(--c-after) 70%, var(--bg)); }
+.ra-area { fill: color-mix(in srgb, var(--c-after) 16%, transparent); }
+.ra-line { fill: none; stroke: var(--c-after); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.ra-arrow { fill: none; stroke: var(--c-after); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ra-dot { fill: var(--surface); stroke: var(--c-after); stroke-width: 4; transform-box: fill-box; transform-origin: center; }
+.ra-spark { fill: var(--c-before); opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  .ra-bar   { animation: raGrow 16s cubic-bezier(.45,0,.25,1) var(--d) infinite; }
+  .ra-line  { animation: raLine 16s ease-in-out infinite; }
+  .ra-area  { animation: raFade 16s ease-in-out infinite; }
+  .ra-arrow { animation: raArrow 16s ease-in-out infinite; }
+  .ra-dot   { animation: raDot 16s ease-out var(--d) infinite; }
+  .ra-spark { animation: raSpark 12s ease-in-out var(--d) infinite; }
+  .res-art.paused * { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .ra-line { stroke-dasharray: none; } }
+/* as barras sobem devagar, ficam no alto e descem para recomeçar */
+@keyframes raGrow { 0% { transform: scaleY(.12); } 45%, 82% { transform: scaleY(1); } 100% { transform: scaleY(.12); } }
+@keyframes raLine { 0%, 12% { stroke-dashoffset: 1; opacity: 1; } 62%, 84% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes raFade { 0%, 30% { opacity: 0; } 62%, 84% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes raArrow { 0%, 58% { opacity: 0; transform: translate(-10px, 10px); } 66%, 84% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes raDot { 0%, 30% { opacity: 0; transform: scale(.3); } 38%, 82% { opacity: 1; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(.3); } }
+@keyframes raSpark { 0%, 100% { opacity: .15; transform: translateY(0); } 50% { opacity: .6; transform: translateY(-14px); } }
+@media (max-width: 879px) {
+  .res-art { bottom: auto; width: 100%; height: 560px; opacity: .24;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 50%, transparent 100%); }
+  .res-art svg { height: 100%; }
+  [data-theme="dark"] .res-art { opacity: .2; }
+}
+@media print { .res-art { display: none; } }
+/* leitura do título e do texto sobre o desenho */
+#resultados.has-art .eyebrow, #resultados.has-art h2, #resultados.has-art .lead, #resultados.has-art .note {
+  text-shadow: 0 0 1px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 20px var(--bg);
+}/* cards dos resultados em vidro leve, para o desenho aparecer por trás */
+#resultados.has-art .stat:nth-child(odd)  { background: color-mix(in srgb, var(--blue-soft) 72%, transparent); }
+#resultados.has-art .stat:nth-child(even) { background: color-mix(in srgb, var(--green-soft) 72%, transparent); }
+#resultados.has-art .stat { -webkit-backdrop-filter: blur(5px) saturate(1.1); backdrop-filter: blur(5px) saturate(1.1); }
