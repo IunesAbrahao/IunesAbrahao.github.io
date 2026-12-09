@@ -654,3 +654,65 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 @keyframes caShackle { 0%, 40% { transform: none; } 50%, 90% { transform: translateY(-6px); } 100% { transform: none; } }
 .ca-shackle { transform-origin: center; }
 .ca-sel { transform-box: view-box; }
+
+/* =========================================================
+   CASES: LINHA DO TEMPO EM INFOGRÁFICO
+   linha horizontal com nós numerados; as etapas alternam abaixo e acima,
+   ligadas à linha por uma haste com seta. No celular vira vertical.
+   ========================================================= */
+.steps.timeline { --node: 38px; --stem: 26px; position: relative; display: grid; gap: 0 1rem; padding: 0; margin: 1.5rem 0 2.2rem; list-style: none; counter-reset: s; }
+.steps.timeline::before { content: ""; position: absolute; z-index: 0; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--green)); opacity: .55; }
+.steps.timeline li { counter-increment: s; position: relative; display: grid; background: none; border: 0; padding: 0; border-radius: 0; box-shadow: none; transform: none; --c: var(--blue); --c-soft: var(--blue-soft); }
+.steps.timeline li:nth-child(even) { --c: var(--green); --c-soft: var(--green-soft); }
+.steps.timeline li:hover { transform: none; box-shadow: none; }
+/* nó: círculo com anel e número */
+.steps.timeline li::before {
+  content: counter(s); z-index: 1; display: grid; place-items: center; margin: 0;
+  width: var(--node); height: var(--node); border-radius: 50%;
+  background: var(--surface); color: var(--c); font-weight: 800; font-size: .95rem;
+  border: 3px solid var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px color-mix(in srgb, var(--c) 35%, transparent);
+  transition: background .4s, color .4s;
+}
+.js .steps.timeline li.in::before { background: var(--c); color: var(--on-accent); }
+/* haste com seta até o card */
+.steps.timeline li::after { content: ""; position: absolute; z-index: 0; background: var(--c); }
+.steps.timeline .tl-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: var(--radius); padding: .85rem 1rem; transition: transform .3s, box-shadow .3s; }
+.steps.timeline .tl-card::before { content: ""; position: absolute; border: 7px solid transparent; }
+.steps.timeline .tl-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px var(--shadow); }
+.steps.timeline h3 { margin: 0 0 .3rem; color: var(--c); font-size: 1.02rem; }
+.steps.timeline p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+/* horizontal: ímpares abaixo da linha, pares acima */
+@media (min-width: 760px) {
+  .steps.timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps.timeline::before { left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); }
+  .steps.timeline li { grid-template-rows: 1fr calc(var(--node) + 2 * var(--stem)) 1fr; }
+  .steps.timeline li::before { grid-row: 2; justify-self: center; align-self: center; }
+  .steps.timeline li::after { left: calc(50% - 1px); width: 2px; height: var(--stem); }
+  .steps.timeline li:nth-child(odd)::after { top: calc(50% + var(--node) / 2); }
+  .steps.timeline li:nth-child(even)::after { bottom: calc(50% + var(--node) / 2); }
+  .steps.timeline li:nth-child(odd) .tl-card { grid-row: 3; align-self: start; }
+  .steps.timeline li:nth-child(even) .tl-card { grid-row: 1; align-self: end; }
+  /* seta: aponta para o card */
+  .steps.timeline li:nth-child(odd) .tl-card::before { top: -17px; left: calc(50% - 7px); border-top-color: var(--c); border-width: 7px 7px 0; border-style: solid; border-left-color: transparent; border-right-color: transparent; top: -10px; }
+  .steps.timeline li:nth-child(even) .tl-card::before { bottom: -10px; left: calc(50% - 7px); border-width: 0 7px 7px; border-style: solid; border-color: transparent transparent var(--c); }
+  .steps.timeline li:nth-child(even) .tl-card { border-top: 1px solid var(--border); border-bottom: 3px solid var(--c); }
+  /* cards mais largos: como alternam acima e abaixo da linha, podem ocupar o espaço livre ao lado;
+     o primeiro encosta à esquerda, o último à direita, e a seta continua apontando para o nó */
+  .steps.timeline .tl-card { width: 150%; justify-self: center; }
+  .steps.timeline li:first-child .tl-card { justify-self: start; }
+  .steps.timeline li:last-child .tl-card { justify-self: end; }
+  .steps.timeline li:first-child .tl-card::before { left: calc(33.333% - 7px); }
+  .steps.timeline li:last-child .tl-card::before { left: calc(66.667% - 7px); }
+}
+/* vertical (celular): linha à esquerda, cards à direita */
+@media (max-width: 759.98px) {
+  .steps.timeline { grid-template-columns: 1fr; gap: 1rem; }
+  .steps.timeline::before { top: 0; bottom: 0; left: calc(var(--node) / 2 - 1.5px); width: 3px; background: linear-gradient(180deg, var(--blue), var(--green)); }
+  .steps.timeline li { grid-template-columns: var(--node) var(--stem) 1fr; align-items: center; }
+  .steps.timeline li::before { grid-column: 1; }
+  .steps.timeline li::after { left: var(--node); width: var(--stem); height: 2px; top: calc(50% - 1px); }
+  .steps.timeline .tl-card { grid-column: 3; }
+  .steps.timeline .tl-card::before { left: -10px; top: calc(50% - 7px); border-width: 7px 7px 7px 0; border-style: solid; border-color: transparent var(--c) transparent transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .steps.timeline .tl-card, .steps.timeline li::before { transition: none; } }
