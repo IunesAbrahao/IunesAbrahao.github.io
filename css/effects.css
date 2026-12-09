@@ -262,7 +262,18 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 [data-theme="dark"] .bg-side::before { opacity: .27; filter: saturate(.85); }
 /* fundo branco da colagem vira escuro no modo noturno */
 [data-theme="dark"] #ferramentas::before { opacity: .2; filter: invert(1) hue-rotate(180deg) saturate(.9); }
-@media (max-width: 879px) {
+/* variante à direita ("Como eu trabalho"): espelha o fundo, que vai da borda direita até o meio */
+.bg-side.right::before {
+  left: auto; right: 0; width: calc(50% + var(--split));
+  background-position: right 0 top 56px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%), linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 9%), linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
+}
+#como-trabalho { --split: 0px; --ratio: 1; }
+#como-trabalho::before { background-image: url(../img/como-trabalho.webp); opacity: .42; }
+[data-theme="dark"] #como-trabalho::before { opacity: .3; filter: invert(1) hue-rotate(180deg) saturate(1.1); }
+/* princípios ganham um vidro leve para ler bem sobre a imagem */
+#como-trabalho .principle { background: color-mix(in srgb, var(--surface) 78%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 0 var(--radius) var(--radius) 0; padding: .8rem 1rem .8rem 1.1rem; }@media (max-width: 879px) {
   .bg-side::before {
     bottom: auto; width: 100%; height: 620px; opacity: .2;
     background-attachment: scroll; background-size: cover; background-position: 50% 15%;
@@ -270,6 +281,8 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
             mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
   }
   #ferramentas::before { opacity: .14; height: 520px; }
+  #como-trabalho::before { opacity: .22; height: 520px; background-position: 50% 30%; }
+  [data-theme="dark"] #como-trabalho::before { opacity: .14; }
   [data-theme="dark"] .bg-side::before { opacity: .18; }
   [data-theme="dark"] #ferramentas::before { opacity: .14; }
 }
