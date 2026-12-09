@@ -212,7 +212,10 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   }
   /* halo no texto do índice para ler bem sobre a imagem */
   .has-toc .toc p, .has-toc .toc a { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 2px var(--bg); }
-  [data-theme="dark"] .toc-art.has-img { opacity: .75; }
+  .toc-art .ta-dark { display: none; }
+  [data-theme="dark"] .toc-art .ta-light { display: none; }
+  [data-theme="dark"] .toc-art .ta-dark { display: block; }
+  [data-theme="dark"] .toc-art.has-img { opacity: .5; }
   [data-theme="dark"] .toc-art .tm { stroke: #474a50; }
 }
 

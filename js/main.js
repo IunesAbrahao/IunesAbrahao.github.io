@@ -337,7 +337,9 @@
     var photos = { "ca-route": "../img/toc-roteirizacao-2.webp" };
     if (photos[key]) {
       box.classList.add("has-img");
-      box.innerHTML = '<img src="' + photos[key] + '" alt="" loading="lazy" decoding="async">';
+      /* duas versões: a clara (fundo transparente) e a do modo noturno (cores claras, sombra escura) */
+      box.innerHTML = '<img class="ta-light" src="' + photos[key] + '" alt="" decoding="async">' +
+        '<img class="ta-dark" src="' + photos[key].replace(".webp", "-escuro.webp") + '" alt="" decoding="async">';
     } else {
       box.innerHTML = '<svg viewBox="0 360 340 540" preserveAspectRatio="xMaxYMax meet" focusable="false">' + scenes[key] + "</svg>";
     }
