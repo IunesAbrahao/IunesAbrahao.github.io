@@ -285,6 +285,7 @@
         toc.appendChild(a);
       });
       document.body.appendChild(toc);
+      document.body.classList.add("has-toc");
       var tocLinks = $$("a", toc);
       var updateToc = function () {
         var idx = 0;

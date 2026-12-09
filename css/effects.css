@@ -165,6 +165,8 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .toc a { display: block; padding: .3rem 0; color: var(--muted); text-decoration: none; transition: color .2s, transform .2s; }
   .toc a:hover { color: var(--blue); transform: translateX(3px); }
   .toc a.active { color: var(--blue); font-weight: 700; }
+  /* o índice é fixo à direita: o conteúdo do case reserva esse espaço para nada passar por baixo dele */
+  .has-toc main .wrap > * { max-width: calc(100% - 250px); }
 }
 
 /* ---------- Comparador antes / depois ---------- */
