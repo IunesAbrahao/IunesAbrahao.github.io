@@ -51,8 +51,6 @@
 .rotator.out { opacity: 0; transform: translateY(-8px); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.photo { transition: transform .5s ease, box-shadow .5s ease; }
-.photo:hover { transform: rotate(-3deg) scale(1.03); box-shadow: 0 0 0 8px var(--blue-soft); }
 
 /* ---------- Botões ---------- */
 .btn { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
@@ -299,3 +297,31 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 }
 .bg-side h3 { font-weight: 750; }
 .bg-side .chips li { box-shadow: 0 1px 6px var(--shadow); }
+/* =========================================================
+   HERO: foto como fundo à direita, nítida, com fade da esquerda para a direita
+   ========================================================= */
+.hero-grid .photo {
+  position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; order: 0;
+  width: min(50vw, 820px); height: 100%; aspect-ratio: auto; margin: 0;
+  object-fit: cover; object-position: 50% 18%;
+  border: 0; border-radius: 0; box-shadow: none; background: none; opacity: .95;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 22%, #000 55%), linear-gradient(to bottom, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 22%, #000 55%), linear-gradient(to bottom, #000 78%, transparent 100%);
+          mask-composite: intersect;
+}
+.hero-grid { grid-template-columns: 1fr; }
+.hero-grid > .stagger { max-width: min(640px, 56%); }
+[data-theme="dark"] .hero-grid .photo { opacity: .9; }
+/* telas menores: a foto vira uma faixa no topo, ainda com fade lateral e embaixo */
+@media (max-width: 819px) {
+  .hero-grid .photo {
+    position: relative; z-index: 0; order: -1; width: 100%; height: 300px;
+    margin: 0 0 -3.5rem; object-position: 60% 20%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.4) 25%, #000 60%), linear-gradient(to bottom, #000 60%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.4) 25%, #000 60%), linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
+  .hero-grid > .stagger { max-width: none; position: relative; z-index: 1; }
+}
+@media (max-width: 479px) { .hero-grid .photo { height: 240px; } }
+@media print { .hero-grid .photo { position: static; width: 160px; height: auto; -webkit-mask-image: none; mask-image: none; } }
