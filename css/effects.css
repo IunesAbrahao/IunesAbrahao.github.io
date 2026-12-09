@@ -389,3 +389,57 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 #resultados.has-art .stat:nth-child(odd)  { background: color-mix(in srgb, var(--blue-soft) 72%, transparent); }
 #resultados.has-art .stat:nth-child(even) { background: color-mix(in srgb, var(--green-soft) 72%, transparent); }
 #resultados.has-art .stat { -webkit-backdrop-filter: blur(5px) saturate(1.1); backdrop-filter: blur(5px) saturate(1.1); }
+/* ---------- Cases: mini cenas dos resultados (selos com animação em loop) ---------- */
+.badge .r-val { stroke: var(--c-after); }
+.badge .scene { transform: scale(1.15); }
+.sc-paper { fill: var(--surface); stroke: var(--c-before); stroke-width: 1.6; }
+.sc-ink { stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.sc-banner { fill: color-mix(in srgb, var(--c-before) 25%, var(--surface)); stroke: var(--c-before); stroke-width: 1.4; }
+.sc-cursor { fill: var(--text); stroke: var(--surface); stroke-width: 1; stroke-linejoin: round; }
+.ripple { fill: none; stroke: var(--c-after); stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sc-base { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+.grow { fill: var(--c-before); transform-box: fill-box; transform-origin: 50% 100%; }
+.grow.up { fill: var(--c-after); }
+.sc-arrow { fill: none; stroke: var(--c-after); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sc-store { fill: var(--c-before); }
+.sc-awning { fill: color-mix(in srgb, var(--c-before) 55%, var(--surface)); }
+.sc-house { fill: var(--c-after); }
+.sc-road { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2.5 2.5; }
+.sc-box { fill: #c99a5b; }
+.sc-tape { stroke: #f3e3c6; stroke-width: 1.2; }
+.move { transform: translate(41px, 58px); }
+.sc-globe { fill: color-mix(in srgb, var(--c-before) 18%, var(--surface)); stroke: var(--c-before); stroke-width: 1.6; }
+.sc-meridian { fill: none; stroke: var(--c-before); stroke-width: 1; opacity: .7; }
+.m-pin.pinpop { opacity: 1; }
+.m-pin.pinpop path { fill: var(--c-after); }
+.sc-bubble { fill: var(--surface); stroke: var(--c-before); stroke-width: 1.4; }
+.b-pt .sc-bubble { fill: color-mix(in srgb, var(--c-before) 22%, var(--surface)); }
+.pop .sc-bubble { stroke: var(--c-after); }
+.sc-txt { font: 800 7px var(--font); fill: var(--text); }
+.sc-calhead { fill: var(--c-before); }
+.sc-rings { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.cell { fill: var(--c-after); }
+.sc-pal { fill: color-mix(in srgb, var(--c-before) 25%, var(--surface)); stroke: var(--c-before); stroke-width: 1.4; }
+.sc-dot1 { fill: #e07a7a; } .sc-dot2 { fill: #e6c35c; } .sc-dot3 { fill: var(--c-after); }
+.sc-bars { stroke: var(--c-after); stroke-width: 2; stroke-linecap: round; }
+.sc-shackle { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.sc-lock { fill: var(--c-before); }
+@media (prefers-reduced-motion: no-preference) {
+  .stats.drawn .pop, .stats.drawn .pp.pop { animation: scPop 6s cubic-bezier(.3,1.4,.5,1) calc(var(--i, 0) * .45s) infinite; }
+  .stats.drawn .pinpop { animation: pinDrop 6s cubic-bezier(.3,1.4,.5,1) calc(var(--i, 0) * .4s) infinite; }
+  .stats.drawn .ripple { animation: scRipple 3.6s ease-out calc(var(--i, 0) * 1.2s) infinite; }
+  .stats.drawn .grow { animation: scGrow 6s cubic-bezier(.45,0,.25,1) calc(var(--i, 0) * .35s) infinite; }
+  .stats.drawn .move { animation: scMove 4s ease-in-out infinite; }
+  .stats.drawn .sc-cursor { animation: scTap 1.2s ease-in-out infinite; }
+}
+@keyframes scPop { 0% { opacity: 0; transform: translateY(5px) scale(.6); } 10%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes scRipple { 0% { opacity: .9; transform: scale(.2); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes scGrow { 0% { transform: scaleY(.15); } 40%, 80% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
+@keyframes scMove { 0% { transform: translate(41px, 58px); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(50px, 51px); } 88% { opacity: 1; } 100% { transform: translate(59px, 58px); opacity: 0; } }
+@keyframes scTap { 0%, 100% { transform: none; } 50% { transform: translate(-1px, -1px) scale(.94); } }
+.sc-cursor { transform-box: fill-box; transform-origin: top left; }
+.pop { transform-box: fill-box; transform-origin: 50% 100%; }
+/* nos cases o texto é mais longo: cada resultado ocupa uma linha, com o desenho à direita */
+.case-body .stats { grid-template-columns: 1fr; gap: .75rem; }
+.case-body .stat.has-viz { align-items: center; }
+.case-body .stat.has-viz .num { align-self: end; }
