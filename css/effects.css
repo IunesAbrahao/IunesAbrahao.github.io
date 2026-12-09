@@ -443,3 +443,136 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 .case-body .stats { grid-template-columns: 1fr; gap: .75rem; }
 .case-body .stat.has-viz { align-items: center; }
 .case-body .stat.has-viz .num { align-self: end; }
+
+/* =========================================================
+   CASES: ILUSTRAÇÕES ANIMADAS (à direita do título de cada case)
+   ========================================================= */
+.case-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: start; }
+.case-hero > * { grid-column: 1; }
+.case-hero > .case-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+.case-hero > .summary { grid-column: 1 / -1; }
+.case-art {
+  width: clamp(170px, 20vw, 230px); aspect-ratio: 1; border-radius: 32px;
+  background: radial-gradient(circle at 30% 25%, var(--blue-soft), transparent 70%), radial-gradient(circle at 75% 80%, var(--green-soft), transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 72%, transparent 100%);
+          mask-image: radial-gradient(circle at center, #000 72%, transparent 100%);
+}
+.case-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@media (max-width: 639px) {
+  .case-hero { grid-template-columns: 1fr; }
+  .case-hero > .case-art { grid-column: 1; grid-row: auto; order: 5; width: 180px; justify-self: center; margin: 1rem 0 0; }
+  .case-hero > .summary { order: 6; }
+}
+@media print { .case-art { display: none; } }
+/* peças comuns */
+.ca-card { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.ca-text, .ca-side-ink, .ca-head-ink { stroke: color-mix(in srgb, var(--text) 22%, transparent); stroke-width: 5; stroke-linecap: round; fill: none; }
+.case-art .pop, .case-art [class*="ca-"] { transform-box: fill-box; }
+/* 1) roteirização: pinos caem, rota se desenha, van percorre */
+.ca-street { stroke: color-mix(in srgb, var(--text) 9%, transparent); stroke-width: 9; stroke-linecap: round; fill: none; }
+.ca-line { fill: none; stroke: var(--c-after); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ca-pin path { fill: var(--c-before); } .ca-pin circle { fill: var(--surface); } .ca-end path { fill: var(--c-after); }
+.ca-pin { transform-origin: 50% 100%; }
+.ca-van { transform: translate(185px, 70px); }
+.ca-van-body { fill: var(--c-before); } .ca-van-cab { fill: var(--c-after); } .ca-wheel { fill: var(--text); stroke: var(--surface); stroke-width: 1.2; }
+/* 2) agente de IA: robô digita, documento se escreve, 4 tipos aparecem */
+.ca-bot { fill: var(--c-before); } .ca-antenna { stroke: var(--c-before); stroke-width: 3; stroke-linecap: round; } .ca-antenna-tip { fill: var(--c-after); }
+.ca-eyes rect { fill: var(--surface); } .ca-eyes { transform-origin: center; }
+.ca-type { fill: var(--muted); }
+.ca-write { fill: none; stroke: var(--c-before); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ca-check circle { fill: var(--c-after); } .ca-check path { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ca-check { transform-origin: center; }
+.ca-chip { fill: color-mix(in srgb, var(--c-before) 45%, var(--surface)); transform-origin: 50% 100%; } .ca-chip.c2 { fill: color-mix(in srgb, var(--c-after) 45%, var(--surface)); }
+.ca-spark { fill: var(--c-after); transform-origin: center; } .ca-spark.s2 { fill: var(--c-before); }
+/* 3) banner no rastreio: banner entra, cliente toca, pedido anda, venda sobe */
+.ca-phone { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .ca-notch { fill: var(--text); }
+.ca-promo rect { fill: color-mix(in srgb, var(--c-before) 30%, var(--surface)); stroke: var(--c-before); stroke-width: 2; }
+.ca-promo-ink { stroke: var(--c-before); stroke-width: 5; stroke-linecap: round; } .ca-promo-dot { fill: var(--c-after); }
+.ca-track { stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 5; stroke-linecap: round; }
+.ca-progress { stroke: var(--c-after); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ca-step { fill: var(--surface); stroke: var(--c-after); stroke-width: 2.5; }
+.ca-truck { fill: var(--c-before); transform: translate(152px, 140px); }
+.ca-cursor { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; transform-origin: 0 0; }
+.ca-ripple { fill: none; stroke: var(--c-after); stroke-width: 2.5; opacity: 0; transform-origin: center; }
+.ca-bag-body { fill: var(--c-after); } .ca-bag-handle { fill: none; stroke: var(--c-after); stroke-width: 3; } .ca-bag-up { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ca-bag { transform-origin: center; }
+/* 4) internacionalização: globo gira e os idiomas se revezam */
+.ca-sphere { fill: color-mix(in srgb, var(--c-before) 18%, var(--surface)); }
+.ca-land path { fill: color-mix(in srgb, var(--c-after) 55%, var(--surface)); }
+.ca-lat { stroke: color-mix(in srgb, var(--c-before) 35%, transparent); stroke-width: 1.5; fill: none; }
+.ca-rim { fill: none; stroke: var(--c-before); stroke-width: 3; }
+.ca-bubble path { fill: var(--surface); stroke: var(--c-before); stroke-width: 2.2; }
+.ca-bubble.b2 path { stroke: var(--c-after); } .ca-bubble.b3 path { stroke: var(--c-after); }
+.ca-bubble text { font: 800 14px var(--font); fill: var(--text); }
+.ca-bubble { transform-origin: center; }
+/* 5) personalização: a marca muda de cor e forma, o cadeado abre e fecha */
+.ca-head { fill: var(--c-before); }
+.ca-logo > * { fill: var(--surface); } .ca-logo .lg2, .ca-logo .lg3 { opacity: 0; }
+.ca-head-ink { stroke: color-mix(in srgb, var(--surface) 70%, transparent); }
+.ca-side { fill: color-mix(in srgb, var(--text) 5%, var(--surface)); }
+.ca-base { stroke: color-mix(in srgb, var(--text) 20%, transparent); stroke-width: 2.5; stroke-linecap: round; }
+.ca-rbar { fill: var(--c-before); transform-origin: 50% 100%; }
+.ca-sw.sw1 { fill: var(--c-before); } .ca-sw.sw2 { fill: var(--c-after); } .ca-sw.sw3 { fill: #e0a458; }
+.ca-sel { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.ca-shackle { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; }
+.ca-lock { fill: var(--c-after); } .ca-key { fill: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 */
+  .ca-route .ca-pin { animation: caDrop 9s cubic-bezier(.3,1.4,.5,1) calc(var(--i) * .45s) infinite; }
+  .ca-route .ca-line { animation: caDraw 9s ease-in-out infinite; }
+  .ca-route .ca-van { animation: caVan 9s ease-in-out infinite; }
+  /* 2 */
+  .ca-ai .ca-eyes { animation: caBlink 4s ease-in-out infinite; }
+  .ca-ai .ca-type { animation: caType 1.2s ease-in-out calc(var(--i) * .2s) infinite; }
+  .ca-ai .ca-write { animation: caWrite 8s ease-out calc(var(--i) * .5s) infinite; }
+  .ca-ai .ca-check { animation: caCheck 8s cubic-bezier(.3,1.5,.5,1) infinite; }
+  .ca-ai .ca-chip { animation: caChip 8s cubic-bezier(.3,1.4,.5,1) calc(3.4s + var(--i) * .35s) infinite; }
+  .ca-ai .ca-spark { animation: caTwinkle 3s ease-in-out infinite; } .ca-ai .ca-spark.s2 { animation-delay: -1.5s; }
+  /* 3 */
+  .ca-banner .ca-promo { animation: caPromo 8s ease-out infinite; }
+  .ca-banner .ca-cursor { animation: caCursor 8s ease-in-out infinite; }
+  .ca-banner .ca-ripple { animation: caRipple 8s ease-out infinite; }
+  .ca-banner .ca-progress { animation: caProg 8s ease-in-out infinite; }
+  .ca-banner .ca-truck { animation: caTruck 8s ease-in-out infinite; }
+  .ca-banner .ca-bag { animation: caBag 8s cubic-bezier(.3,1.4,.5,1) infinite; }
+  /* 4 */
+  .ca-globe .ca-land { animation: caSpin 14s linear infinite; }
+  .ca-globe .ca-bubble { animation: caBubble 9s cubic-bezier(.3,1.4,.5,1) calc(var(--i) * 3s) infinite; opacity: 0; }
+  /* 5 */
+  .ca-brand .ca-head { animation: caBrand 9s steps(1, end) infinite; }
+  .ca-brand .lg1 { animation: caLg1 9s steps(1, end) infinite; }
+  .ca-brand .lg2 { animation: caLg2 9s steps(1, end) infinite; }
+  .ca-brand .lg3 { animation: caLg3 9s steps(1, end) infinite; }
+  .ca-brand .ca-sel { animation: caSel 9s cubic-bezier(.4,0,.2,1) infinite; }
+  .ca-brand .ca-rbar { animation: caRbar 4.5s ease-in-out calc(var(--i) * .3s) infinite; }
+  .ca-brand .ca-shackle { animation: caShackle 4.5s ease-in-out infinite; }
+}
+@keyframes caDrop { 0% { opacity: 0; transform: translateY(-14px); } 8%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes caDraw { 0%, 18% { stroke-dashoffset: 1; opacity: 1; } 55%, 86% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes caVan {
+  0%, 20% { transform: translate(60px, 175px); opacity: 0; } 23% { opacity: 1; }
+  29% { transform: translate(90px, 150px); } 41% { transform: translate(90px, 100px); } 55% { transform: translate(150px, 100px); }
+  62% { transform: translate(150px, 70px); } 70%, 86% { transform: translate(185px, 70px); opacity: 1; } 94%, 100% { transform: translate(185px, 70px); opacity: 0; } }
+@keyframes caBlink { 0%, 44%, 50%, 100% { transform: none; } 47% { transform: scaleY(.1); } }
+@keyframes caType { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes caWrite { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 22%, 86% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes caCheck { 0%, 42% { opacity: 0; transform: scale(.2); } 48%, 86% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: scale(.6); } }
+@keyframes caChip { 0% { opacity: 0; transform: scaleY(.2); } 8%, 60% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: none; } }
+@keyframes caTwinkle { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes caPromo { 0%, 5% { opacity: 0; transform: translateY(-12px); } 14%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes caCursor { 0%, 14% { opacity: 0; transform: translate(30px, 40px); } 24% { opacity: 1; transform: none; } 28% { transform: scale(.88); } 31%, 80% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: translate(20px, 30px); } }
+@keyframes caRipple { 0%, 27% { opacity: 0; transform: scale(.3); } 29% { opacity: .9; transform: scale(.4); } 42%, 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes caProg { 0%, 30% { stroke-dashoffset: 1; } 70%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes caTruck { 0%, 30% { transform: translate(88px, 140px); } 70%, 90% { transform: translate(152px, 140px); } 100% { transform: translate(88px, 140px); } }
+@keyframes caBag { 0%, 40% { opacity: 0; transform: translateY(10px) scale(.5); } 48%, 86% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes caSpin { from { transform: translateX(0); } to { transform: translateX(124px); } }
+@keyframes caBubble { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 6%, 30% { opacity: 1; transform: none; } 38%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes caBrand { 0% { fill: var(--c-before); } 33.33% { fill: var(--c-after); } 66.66% { fill: #e0a458; } }
+@keyframes caLg1 { 0% { opacity: 1; } 33.33% { opacity: 0; } 66.66% { opacity: 0; } }
+@keyframes caLg2 { 0% { opacity: 0; } 33.33% { opacity: 1; } 66.66% { opacity: 0; } }
+@keyframes caLg3 { 0% { opacity: 0; } 33.33% { opacity: 0; } 66.66% { opacity: 1; } }
+@keyframes caSel { 0%, 28% { transform: none; } 33.33%, 61% { transform: translateX(24px); } 66.66%, 95% { transform: translateX(48px); } 100% { transform: none; } }
+@keyframes caRbar { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+@keyframes caShackle { 0%, 40% { transform: none; } 50%, 90% { transform: translateY(-6px); } 100% { transform: none; } }
+.ca-shackle { transform-origin: center; }
+.ca-sel { transform-box: view-box; }
