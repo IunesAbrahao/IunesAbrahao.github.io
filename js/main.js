@@ -268,6 +268,75 @@
     show(0);
   }
 
+  /* ---------- Páginas de case: ilustração estática atrás do índice ---------- */
+  function addTocArt() {
+    var art = $(".case-art");
+    if (!art) return;
+    var pin = function (x, y, cls) {
+      return '<g transform="translate(' + x + ' ' + y + ')" class="' + (cls || "tl") + '"><path class="tf" d="M0 0C-4-8-13-16-13-26A13 13 0 0 1 13-26C13-16 4-8 0 0Z"/><circle class="tw" cx="0" cy="-26" r="4.5"/></g>';
+    };
+    var doc = function (x, y, r, check) {
+      return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect class="tl tw" width="92" height="118" rx="10"/>' +
+        '<path class="tl" d="M16 26H64M16 44H76M16 62H70M16 80H52"/>' +
+        (check ? '<circle class="tg tgs" cx="74" cy="98" r="13"/><path class="tg" d="M68 98l4 4 8-8"/>' : '<path class="tl" d="M16 98H44"/>') + '</g>';
+    };
+    var star = function (x, y, s) {
+      return '<path class="tg" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/>';
+    };
+    var scenes = {
+      "ca-route":
+        '<g class="tm ts">' +
+        '<rect x="150" y="430" width="66" height="54" rx="10"/><rect x="246" y="430" width="74" height="54" rx="10"/>' +
+        '<rect x="150" y="514" width="66" height="84" rx="10"/><rect x="246" y="514" width="74" height="40" rx="10"/>' +
+        '<rect x="246" y="584" width="74" height="96" rx="10"/><rect x="60" y="514" width="60" height="84" rx="10"/>' +
+        '<rect x="60" y="628" width="156" height="52" rx="10"/><rect x="150" y="710" width="66" height="84" rx="10"/>' +
+        '<rect x="246" y="710" width="74" height="84" rx="10"/><rect x="60" y="710" width="60" height="84" rx="10"/>' +
+        '<rect x="60" y="824" width="260" height="60" rx="10"/></g>' +
+        '<path class="tl" stroke-dasharray="2 12" d="M231 392V499H135V613H231V809H135"/>' +
+        pin(231, 400) + pin(135, 560) + pin(231, 700) + pin(135, 809, "tg") +
+        '<g transform="translate(219 620)"><rect class="tl tw" width="24" height="38" rx="6"/><rect class="tl ts" x="4" y="4" width="16" height="10" rx="3"/></g>',
+      "ca-ai":
+        doc(196, 420, -8) + doc(130, 560, 6) + doc(206, 690, -4, true) +
+        '<g class="tl ts"><rect x="118" y="470" width="34" height="24" rx="6"/><rect x="262" y="600" width="34" height="24" rx="6"/><rect x="120" y="720" width="34" height="24" rx="6"/></g>' +
+        star(150, 420, 1) + star(292, 540, 1.3) + star(170, 690, .8) +
+        '<g transform="translate(150 830)"><path class="tl" d="M45 0V-14"/><circle class="tg tgs" cx="45" cy="-18" r="5"/>' +
+        '<rect class="tl tw" width="90" height="58" rx="18"/><circle class="tlf" cx="28" cy="26" r="6"/><circle class="tlf" cx="62" cy="26" r="6"/><path class="tl" d="M34 42Q45 49 56 42"/></g>',
+      "ca-banner":
+        '<rect class="tl tw" x="166" y="420" width="134" height="262" rx="24"/><path class="tl" d="M215 436H251"/>' +
+        '<rect class="tg tgs" x="180" y="456" width="106" height="44" rx="9"/><path class="tg" d="M194 472H244M194 485H226"/><circle class="tg" cx="268" cy="478" r="8"/>' +
+        '<path class="tm" stroke-dasharray="2 11" d="M202 530V650"/>' +
+        '<circle class="tl tlf" cx="202" cy="530" r="7"/><circle class="tl tlf" cx="202" cy="570" r="7"/><circle class="tl tw" cx="202" cy="610" r="7"/><circle class="tm tw" cx="202" cy="650" r="7"/>' +
+        '<path class="tm" d="M222 530H272M222 570H262M222 610H276M222 650H256"/>' +
+        '<g transform="translate(124 730)" class="tl"><rect class="tw" width="62" height="38" rx="6"/><path class="tw" d="M62 12H82L92 24V38H62Z"/><circle class="tw" cx="18" cy="40" r="8"/><circle class="tw" cx="76" cy="40" r="8"/></g>' +
+        '<g class="tm ts"><rect x="150" y="806" width="44" height="40" rx="5"/><rect x="172" y="784" width="34" height="22" rx="5"/></g>' +
+        '<g transform="translate(232 744)"><path class="tg tgs" d="M0 22H70L64 96H6Z"/><path class="tg" d="M20 22V12A15 15 0 0 1 50 12V22"/><path class="tg" d="M35 80V44M24 56L35 44 46 56"/></g>',
+      "ca-globe":
+        '<path class="tm" stroke-dasharray="3 12" fill="none" d="M300 380C300 470 140 450 150 540"/>' +
+        '<path class="tl tw" d="M150 540l-24 10 8 6-2 12 10-8Z"/>' +
+        '<g transform="translate(228 680)"><circle class="tl tw" r="96"/>' +
+        '<path class="tgs" d="M-60-40C-40-62-6-58 4-40S-12-6-30-12-70-20-60-40ZM20 10C40 0 70 14 66 36S36 70 24 54 4 20 20 10ZM-52 30C-40 26-30 40-38 54S-62 50-52 30Z"/>' +
+        '<g class="tm"><ellipse rx="40" ry="96"/><path d="M0-96V96M-96 0H96M-84-46H84M-84 46H84"/></g><circle class="tl" r="96"/></g>' +
+        '<g transform="translate(96 600)"><path class="tl ts" d="M0 0H70A12 12 0 0 1 82 12V34A12 12 0 0 1 70 46H30L18 58V46H12A12 12 0 0 1 0 34V12A12 12 0 0 1 12 0Z"/><path class="tl" d="M18 18H64M18 30H50"/></g>' +
+        '<g transform="translate(232 810)"><path class="tg tgs" d="M0 0H70A12 12 0 0 1 82 12V34A12 12 0 0 1 70 46H64V58L52 46H12A12 12 0 0 1 0 34V12A12 12 0 0 1 12 0Z"/><path class="tg" d="M18 18H64M18 30H44"/></g>',
+      "ca-brand":
+        '<g transform="translate(150 420)"><rect class="tl tw" width="150" height="120" rx="12"/><path class="tl tlf" d="M0 12A12 12 0 0 1 12 0H138A12 12 0 0 1 150 12V28H0Z"/>' +
+        '<circle class="tw" cx="18" cy="14" r="6"/><g class="tg tgs"><rect x="20" y="72" width="18" height="34" rx="4"/><rect x="48" y="56" width="18" height="50" rx="4"/><rect x="76" y="80" width="18" height="26" rx="4"/><rect x="104" y="46" width="18" height="60" rx="4"/></g></g>' +
+        '<g transform="translate(230 860)">' +
+        '<g transform="rotate(-38)"><rect class="tm tw" x="-24" y="-240" width="48" height="230" rx="12"/><circle class="tm ts" cy="-210" r="12"/></g>' +
+        '<g transform="rotate(-24)"><rect class="tl ts" x="-24" y="-240" width="48" height="230" rx="12"/><circle class="tl tlf" cy="-210" r="12"/></g>' +
+        '<g transform="rotate(-10)"><rect class="tg tgs" x="-24" y="-240" width="48" height="230" rx="12"/><circle class="tg tgf" cy="-210" r="12"/></g>' +
+        '<g transform="rotate(4)"><rect class="tm tw" x="-24" y="-240" width="48" height="230" rx="12"/><circle class="tl ts" cy="-210" r="12"/><circle class="tg tgs" cy="-170" r="12"/></g>' +
+        '<circle class="tl tw" r="9"/></g>'
+    };
+    var key = Object.keys(scenes).filter(function (k) { return art.classList.contains(k); })[0];
+    if (!key) return;
+    var box = document.createElement("div");
+    box.className = "toc-art";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = '<svg viewBox="0 360 340 540" preserveAspectRatio="xMaxYMax meet" focusable="false">' + scenes[key] + "</svg>";
+    document.body.appendChild(box);
+  }
+
   /* ---------- Páginas de case: índice lateral automático ---------- */
   var caseBody = $(".case-body");
   if (caseBody) {
@@ -286,6 +355,7 @@
       });
       document.body.appendChild(toc);
       document.body.classList.add("has-toc");
+      addTocArt();
       var tocLinks = $$("a", toc);
       var updateToc = function () {
         var idx = 0;

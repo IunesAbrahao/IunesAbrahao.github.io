@@ -169,6 +169,38 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .has-toc main .wrap > * { max-width: calc(100% - 250px); }
 }
 
+/* ilustração estática atrás do índice: traço fino nas cores do site, com fade */
+.toc-art { display: none; }
+@media (min-width: 1180px) {
+  .toc-art {
+    display: block; position: fixed; z-index: -1; pointer-events: none;
+    top: 56px; bottom: 0; right: 0;
+    width: calc(max(1rem, (100vw - 1080px) / 2) + 300px);
+    opacity: .55;
+    -webkit-mask: linear-gradient(to right, transparent 0, #000 40%);
+    mask: linear-gradient(to right, transparent 0, #000 40%);
+  }
+  /* o desenho fica sempre abaixo do índice (que termina perto de 380px da janela) */
+  .toc-art svg {
+    position: absolute; bottom: 0; width: auto;
+    height: max(0px, min(calc(100% - 360px), 560px));
+    right: max(0px, calc((100vw - 1080px) / 2 - 60px));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
+    mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 90%, transparent 100%);
+  }
+  .toc-art * { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .toc-art .tl { stroke: var(--blue); }
+  .toc-art .tg { stroke: var(--green); }
+  .toc-art .tm { stroke: var(--border); }
+  .toc-art .tw { fill: var(--surface); }
+  .toc-art .ts { fill: var(--blue-soft); }
+  .toc-art .tgs { fill: var(--green-soft); }
+  .toc-art .tlf { fill: var(--blue); }
+  .toc-art .tgf { fill: var(--green); }
+  [data-theme="dark"] .toc-art { opacity: .45; }
+  [data-theme="dark"] .toc-art .tm { stroke: #474a50; }
+}
+
 /* ---------- Comparador antes / depois ---------- */
 .compare {
   --pos: 50%;
