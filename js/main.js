@@ -333,7 +333,14 @@
     var box = document.createElement("div");
     box.className = "toc-art";
     box.setAttribute("aria-hidden", "true");
-    box.innerHTML = '<svg viewBox="0 360 340 540" preserveAspectRatio="xMaxYMax meet" focusable="false">' + scenes[key] + "</svg>";
+    /* cases com imagem própria usam a imagem; os demais ficam com o desenho */
+    var photos = { "ca-route": "../img/toc-roteirizacao.webp" };
+    if (photos[key]) {
+      box.classList.add("has-img");
+      box.innerHTML = '<img src="' + photos[key] + '" alt="" loading="lazy" decoding="async">';
+    } else {
+      box.innerHTML = '<svg viewBox="0 360 340 540" preserveAspectRatio="xMaxYMax meet" focusable="false">' + scenes[key] + "</svg>";
+    }
     document.body.appendChild(box);
   }
 

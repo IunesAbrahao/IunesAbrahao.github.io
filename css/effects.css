@@ -198,6 +198,18 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .toc-art .tlf { fill: var(--blue); }
   .toc-art .tgf { fill: var(--green); }
   [data-theme="dark"] .toc-art { opacity: .45; }
+  /* versão com imagem: o branco do fundo some (multiply no claro, screen no escuro) */
+  .toc-art.has-img { opacity: .8; mix-blend-mode: multiply; }
+  .toc-art img {
+    position: absolute; bottom: 0; display: block;
+    width: auto; aspect-ratio: 1;
+    height: max(0px, min(calc(100% - 330px), 460px));
+    right: max(0px, calc((100vw - 1080px) / 2 - 90px));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 30%, #000 94%, transparent 100%);
+    mask: linear-gradient(to bottom, transparent 0, #000 30%, #000 94%, transparent 100%);
+  }
+  [data-theme="dark"] .toc-art.has-img { opacity: .5; mix-blend-mode: screen; }
+  [data-theme="dark"] .toc-art img { filter: invert(1) hue-rotate(180deg) saturate(.9); }
   [data-theme="dark"] .toc-art .tm { stroke: #474a50; }
 }
 
