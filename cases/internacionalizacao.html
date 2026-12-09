@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261209g">
-  <link rel="stylesheet" href="../css/effects.css?v=20261209g">
+  <link rel="stylesheet" href="../css/style.css?v=20261209h">
+  <link rel="stylesheet" href="../css/effects.css?v=20261209h">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -129,11 +129,13 @@
 
     <section>
       <h2>Decisões e trade-offs</h2>
-      <div class="decision"><p><strong>Resolver a base, não só a tela.</strong> Em vez de traduzir tela por tela, tiramos todos os textos do código e criamos resources. Deu mais trabalho no início, mas deixou o produto pronto para qualquer novo idioma.</p></div>
-      <div class="decision"><p><strong>Desempenho também é requisito.</strong> A maior dificuldade foi trocar textos fixos por resources mantendo o sistema dinâmico, sem deixá-lo lento.</p></div>
-      <div class="decision"><p><strong>País é mais que idioma.</strong> Além da tradução, adaptamos as máscaras de endereço para os códigos postais de cada país e diferenciamos fuso horário (UTC) e moeda.</p></div>
-      <div class="decision"><p><strong>Tradução validada em três fontes.</strong> Os textos em inglês e espanhol passaram por validação cruzada entre Claude, GPT e Gemini, em vez de depender de uma única ferramenta.</p></div>
-      <div class="decision"><p><strong>Prioridade no que o cliente precisava para operar.</strong> O escopo foi priorizado para entregar rápido e funcional ao cliente, dentro dos 4 meses.</p></div>
+      <ul class="plain">
+        <li><strong>Resolver a base, não só a tela:</strong> em vez de traduzir tela por tela, tiramos todos os textos do código e criamos resources. Deu mais trabalho no início, mas deixou o produto pronto para qualquer novo idioma.</li>
+        <li><strong>Desempenho também é requisito:</strong> a maior dificuldade foi trocar textos fixos por resources mantendo o sistema dinâmico, sem deixá-lo lento.</li>
+        <li><strong>País é mais que idioma:</strong> além da tradução, adaptamos as máscaras de endereço para os códigos postais de cada país e diferenciamos fuso horário (UTC) e moeda.</li>
+        <li><strong>Tradução validada em três fontes:</strong> os textos em inglês e espanhol passaram por validação cruzada entre Claude, GPT e Gemini, em vez de depender de uma única ferramenta.</li>
+        <li><strong>Prioridade no que o cliente precisava para operar:</strong> o escopo foi priorizado para entregar rápido e funcional ao cliente, dentro dos 4 meses.</li>
+      </ul>
     </section>
 
     <section>
@@ -148,8 +150,10 @@
 
     <section>
       <h2>O que aprendi</h2>
-      <p><strong>Internacionalizar começa no código, não na tradução.</strong> O maior esforço foi tirar textos fixos do código. Tratar textos como resources desde o início teria encurtado esse caminho. É uma regra que levo para qualquer produto novo.</p>
-      <p><strong>Um cliente grande pode abrir mercado.</strong> Uma entrega feita para um cliente virou porta de entrada para interesse de outros países.</p>
+      <ul class="plain">
+        <li><strong>Internacionalizar começa no código, não na tradução:</strong> o maior esforço foi tirar textos fixos do código. Tratar textos como resources desde o início teria encurtado esse caminho. É uma regra que levo para qualquer produto novo.</li>
+        <li><strong>Um cliente grande pode abrir mercado:</strong> uma entrega feita para um cliente virou porta de entrada para interesse de outros países.</li>
+      </ul>
     </section>
 
     <section class="next-case"><a href="banner-rastreio.html">← Banner no rastreio</a><a href="personalizacao.html">Próximo: Personalização e acesso →</a></section>
@@ -157,6 +161,6 @@
 </div>
 </main>
 <footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-<script src="../js/main.js?v=20261209g"></script>
+<script src="../js/main.js?v=20261209h"></script>
 </body>
 </html>
