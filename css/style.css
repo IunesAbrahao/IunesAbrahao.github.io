@@ -339,3 +339,8 @@ table.countries { width: 100%; border-collapse: collapse; font-size: .9rem; back
   body { background: #fff; }
   section { padding: 1.25rem 0; }
 }
+
+/* Ícones nos botões de contato */
+.btn .ico { width: 1.15em; height: 1.15em; flex: none; --ico-ink: var(--surface); }
+.btn.primary .ico { --ico-ink: var(--blue); }
+.btn.primary .ico rect:first-child { fill: var(--on-accent); }
