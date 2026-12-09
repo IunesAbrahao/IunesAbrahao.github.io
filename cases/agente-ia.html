@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261209j">
-  <link rel="stylesheet" href="../css/effects.css?v=20261209j">
+  <link rel="stylesheet" href="../css/style.css?v=20261209k">
+  <link rel="stylesheet" href="../css/effects.css?v=20261209k">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -49,7 +49,7 @@
     <a class="back" href="../index.html#cases">← Todos os cases</a>
     <p class="eyebrow">Case 2 · IA aplicada a produto</p>
     <h1>Agente de IA para documentação</h1>
-    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 4 min</li></ul>
     <div class="summary"><dl>
       <dt>Problema</dt><dd>Cada documento levava cerca de 2 horas para escrever, corria o risco de contradizer o sistema e podia sair com partes faltando.</dd>
       <dt>O que eu fiz</dt><dd>Criei um GPT que conhece as regras de negócio. A partir de um prompt, ele escreve 4 tipos de documento e aponta lacunas e inconsistências.</dd>
@@ -108,6 +108,17 @@
     </section>
 
     <section>
+      <h2>Meu raciocínio</h2>
+      <ul class="plain">
+        <li><strong>Onde o tempo ia embora?</strong> cerca de 2 horas para escrever cada documento, e eram sempre os mesmos 4 tipos: histórias, especificação técnica, casos de teste e release notes.</li>
+        <li><strong>Qual o maior risco de usar IA?</strong> a documentação contradizer o sistema. Por isso a base do agente é um documento de regras de negócio que eu escrevo e atualizo a cada 15 dias, e não a memória do modelo.</li>
+        <li><strong>Como o texto sai no padrão do time?</strong> ensinando pelo exemplo, com documentações antigas e as histórias em BDD que escrevi nos últimos 2 meses.</li>
+        <li><strong>Como evitar documento incompleto?</strong> o agente não só escreve: ele aponta lacunas e inconsistências e faz perguntas complementares antes de fechar o documento.</li>
+        <li><strong>Como manter a confiança?</strong> com humano no circuito. Eu reviso cada documento gerado e valido com o time de desenvolvimento a cada 15 dias.</li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Meu papel</h2>
       <ul class="plain">
         <li><strong>Iniciativa:</strong> a ideia foi minha, e eu cuido do agente do desenho à manutenção.</li>
@@ -136,6 +147,17 @@
         <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><g class="pop" style="--i:0"><rect class="sc-paper" x="35" y="33" width="13" height="16" rx="2"/><path class="sc-ink" d="M38 38h7M38 41.5h7M38 45h4.5"/></g><g class="pop" style="--i:1"><rect class="sc-paper" x="52" y="33" width="13" height="16" rx="2"/><path class="sc-ink" d="M55 38h7M55 41.5h7M55 45h4.5"/></g><g class="pop" style="--i:2"><rect class="sc-paper" x="35" y="52" width="13" height="16" rx="2"/><path class="sc-ink" d="M38 57h7M38 60.5h7M38 64h4.5"/></g><g class="pop" style="--i:3"><rect class="sc-paper" x="52" y="52" width="13" height="16" rx="2"/><path class="sc-ink" d="M55 57h7M55 60.5h7M55 64h4.5"/></g></g></svg></span><span class="num"><span data-from="0" data-to="4">4</span> tipos</span><span class="label">de documento: histórias, especificação, testes e release notes</span></div>
         <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><g transform="translate(42 0)"><g class="pp" style="--i:0"><circle cy="44.5" r="4.4"/><path d="M-6 62 Q-6 51 0 51 Q6 51 6 62 Z"/></g></g><g transform="translate(58 0)"><g class="pp pop" style="--i:2"><circle cy="44.5" r="4.4"/><path d="M-6 62 Q-6 51 0 51 Q6 51 6 62 Z"/></g></g></g></svg></span><span class="num"><span data-from="0" data-to="2">2</span> POs</span><span class="label">usando o agente no dia a dia</span></div>
       </div>
+      <h3>Ganhos para os clientes</h3>
+      <ul class="plain">
+        <li><strong>Documentação fiel ao sistema:</strong> a validação quinzenal com os devs garante que o que está escrito bate com o que o sistema faz.</li>
+        <li><strong>Menos lacunas:</strong> as perguntas do agente evitam entregar ao time documentos com partes faltando.</li>
+      </ul>
+      <h3>Ganhos para a empresa</h3>
+      <ul class="plain">
+        <li><strong>Tempo de PO:</strong> cada documento completo passou de cerca de 2 horas para 20 minutos, entre prompt, refinamento e validação.</li>
+        <li><strong>Regras mais claras:</strong> os alertas de lacunas e inconsistências ajudaram a refinar as próprias regras de negócio, não só a escrever mais rápido.</li>
+        <li><strong>Ganho que escala:</strong> depois de estabilizado, o agente passou a ser usado por outro PO.</li>
+      </ul>
     </section>
 
     <section>
@@ -151,6 +173,6 @@
 </div>
 </main>
 <footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-<script src="../js/main.js?v=20261209j"></script>
+<script src="../js/main.js?v=20261209k"></script>
 </body>
 </html>

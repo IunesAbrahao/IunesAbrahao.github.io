@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261209j">
-  <link rel="stylesheet" href="../css/effects.css?v=20261209j">
+  <link rel="stylesheet" href="../css/style.css?v=20261209k">
+  <link rel="stylesheet" href="../css/effects.css?v=20261209k">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -52,7 +52,7 @@
       <li>SaaS B2B · logística last mile</li>
       <li>Active Corp</li>
       <li>Product Owner</li>
-      <li>Leitura: 2 min</li>
+      <li>Leitura: 5 min</li>
     </ul>
 
     <div class="summary">
@@ -76,7 +76,7 @@
 
     <section>
       <h2>Problema</h2>
-      <p>A tela tinha uma lista de cards à esquerda e um mapa no centro. Só que o usuário fazia tudo pela lista, e o mapa apenas mostrava o resultado pronto. <strong>Para alterar qualquer coisa, era preciso refazer o processo inteiro</strong>, um caminho lento e limitado.</p>
+      <p>Os clientes diziam que a tela era difícil: comandos complexos e nada visual. Ela tinha uma lista de cards à esquerda e um mapa no centro. Só que o usuário fazia tudo pela lista, e o mapa apenas mostrava o resultado pronto. <strong>Para alterar qualquer coisa, era preciso refazer o processo inteiro</strong>, um caminho lento e limitado.</p>
       <p>O efeito apareceu no negócio:</p>
       <ul class="plain">
         <li>só <strong>35%</strong> dos usuários dos clientes ativos usavam a roteirização;</li>
@@ -91,6 +91,18 @@
         <li><strong>Entrevistas</strong> com clientes por videochamada</li>
         <li><strong>Chamados do suporte</strong> e relatos da equipe de implantação</li>
         <li><strong>Visitas a clientes</strong>, onde vi as rotas sendo montadas em planilhas</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Meu raciocínio</h2>
+      <ul class="plain">
+        <li><strong>Por que os clientes desistiam?</strong> antes de pensar em treinamento, procurei o motivo real da baixa adoção: costume ou complexidade. Entrevistas, chamados e visitas apontaram para complexidade. A tela não deixava o gestor enxergar a operação nem ajustar uma rota sem recomeçar.</li>
+        <li><strong>O que o cliente precisava de verdade?</strong> as reclamações eram sobre uma tela difícil. Por trás delas, a necessidade era ver as entregas e decidir as rotas com autonomia. As planilhas nas visitas mostravam isso: o cliente fazia por fora o que o sistema deveria facilitar.</li>
+        <li><strong>Como reduzir a complexidade?</strong> menos etapas e mais visual. As mesmas funções em poucos botões, as entregas como pinos no mapa e um card-resumo de cada rota ao lado.</li>
+        <li><strong>Como não errar a solução?</strong> validar antes de construir. O protótipo no Lovable foi testado com clientes grandes antes de comprometer cerca de 4 meses de desenvolvimento.</li>
+        <li><strong>O que entra primeiro?</strong> o fluxo principal. Ícones personalizados e roteirização automática por veículo ficaram para uma segunda versão.</li>
+        <li><strong>Como garantir que vão usar?</strong> tratar a adoção como parte da entrega, com vídeos para os clientes e treinamento interno para Suporte e Implantação.</li>
       </ul>
     </section>
 
@@ -118,7 +130,7 @@
     <section>
       <h2>Decisões e trade-offs</h2>
       <ul class="plain">
-        <li><strong>Mapa primeiro, rota depois:</strong> a nova tela mostra as entregas no mapa <em>antes</em> de existirem rotas. O gestor enxerga a operação e decide, em vez de receber um resultado pronto que não podia mexer.</li>
+        <li><strong>Mapa primeiro, rota depois:</strong> a nova tela mostra as entregas no mapa <em>antes</em> de existirem rotas. O gestor enxerga a operação e decide, em vez de receber um resultado pronto que não podia mexer. Cada rota ganhou um card-resumo ao lado do mapa, e as mesmas funções passaram a caber em poucos botões.</li>
         <li><strong>Manual e automático no mesmo lugar:</strong> o gestor cria rotas selecionando um ou vários pinos no mapa, ou usa regras prontas: capacidade dos veículos, regiões, cidades e bairros. A rota vai para o motorista com um clique.</li>
         <li><strong>Validar antes de construir:</strong> o protótipo no Lovable foi testado com clientes grandes antes de entrar em desenvolvimento. Isso reduziu o risco de gastar 4 meses de time na solução errada.</li>
         <li><strong>Cortar para entregar o essencial:</strong> ícones personalizados e roteirização automática por veículo ficaram para uma segunda versão. A prioridade era resolver o fluxo principal.</li>
@@ -198,6 +210,18 @@
         <div class="stat has-viz"><span class="viz ring" data-ring-from="100" data-ring-to="70" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 100"/><g class="scene s-truck"><line class="t-road" x1="24" y1="64" x2="76" y2="64"/><g class="t-body"><rect class="t-cargo" x="31" y="45" width="22" height="14" rx="2"/><path class="t-cab" d="M54 49 h7.5 l5 5.5 v4.5 h-12.5 z"/><rect class="t-win" x="56" y="50.5" width="4.5" height="3.5" rx=".8"/><circle class="t-wheel" cx="38" cy="60" r="3.4"/><circle class="t-wheel" cx="60" cy="60" r="3.4"/></g><path class="t-puff" d="M27 54 h-3 M28 50 h-4"/></g></svg></span><span class="num">−<span data-from="0" data-to="30">30</span>%</span><span class="label">no custo de combustível e −30% no tempo das rotas, em média</span></div>
       </div>
       <p class="note">Adoção medida no sistema. Os ganhos de tempo de gestão, combustível e tempo de rota são a média relatada por cerca de 30 clientes que validaram os números.</p>
+      <h3>Ganhos para os clientes</h3>
+      <ul class="plain">
+        <li><strong>Tempo do gestor:</strong> a gestão de rotas caiu de cerca de 3 horas para 5 minutos, em média.</li>
+        <li><strong>Custo da operação:</strong> −30% no combustível e −30% no tempo das rotas, segundo a média relatada por cerca de 30 clientes.</li>
+        <li><strong>Controle:</strong> o gestor vê as entregas no mapa, monta rotas manuais ou automáticas e envia ao motorista com um clique, sem recomeçar o processo a cada ajuste.</li>
+      </ul>
+      <h3>Ganhos para a empresa</h3>
+      <ul class="plain">
+        <li><strong>Adoção do core:</strong> o uso da roteirização entre usuários de clientes ativos foi de 35% para 65%. É a funcionalidade que motiva a compra do sistema.</li>
+        <li><strong>Valor percebido:</strong> a roteirização deixou de ser a parte difícil do produto e passou a mostrar valor de forma clara para quem usa.</li>
+        <li><strong>Risco menor:</strong> a validação com protótipo antes do desenvolvimento evitou investir 4 meses do time numa solução não testada.</li>
+      </ul>
     </section>
 
     <section>
@@ -219,6 +243,6 @@
 </main>
 
 <footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-<script src="../js/main.js?v=20261209j"></script>
+<script src="../js/main.js?v=20261209k"></script>
 </body>
 </html>

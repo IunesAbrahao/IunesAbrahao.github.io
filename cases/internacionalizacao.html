@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261209j">
-  <link rel="stylesheet" href="../css/effects.css?v=20261209j">
+  <link rel="stylesheet" href="../css/style.css?v=20261209k">
+  <link rel="stylesheet" href="../css/effects.css?v=20261209k">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -49,7 +49,7 @@
     <a class="back" href="../index.html#cases">← Todos os cases</a>
     <p class="eyebrow">Case 4 · Expansão de produto</p>
     <h1>Internacionalização em 4 meses</h1>
-    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 4 min</li></ul>
     <div class="summary"><dl>
       <dt>Problema</dt><dd>Um cliente grande contratou o sistema, mas sua operação abrangia toda a América Latina. O produto só funcionava em português e no padrão brasileiro.</dd>
       <dt>O que eu fiz</dt><dd>Levantei as necessidades e priorizei para entregar rápido e funcional: textos fora do código, tradução para inglês e espanhol e regras por país.</dd>
@@ -60,7 +60,7 @@
   <div class="case-body">
     <section>
       <h2>Contexto</h2>
-      <p>Fechamos a contratação de um cliente grande. Ele precisava gerenciar entregas e operação no <strong>Brasil, Peru, Colômbia, Argentina e Chile</strong>, num único sistema.</p>
+      <p>Fechamos a contratação de um cliente grande. Ele precisava gerenciar entregas e operação no <strong>Brasil, Peru, Colômbia, Argentina e Chile</strong>, num único sistema. A operação dele cobria a América Latina.</p>
     </section>
 
     <section>
@@ -108,6 +108,17 @@
     </section>
 
     <section>
+      <h2>Meu raciocínio</h2>
+      <ul class="plain">
+        <li><strong>O que o cliente precisava para operar?</strong> gerenciar entregas e operação em 5 países num único sistema. Comecei levantando as necessidades do cliente e de cada país.</li>
+        <li><strong>Traduzir bastava?</strong> não. Muitos textos estavam escritos direto no código, e cada país tem moeda, fuso horário e formato de código postal próprios. Era preciso resolver a base, não só a tela.</li>
+        <li><strong>Qual era o maior risco técnico?</strong> trocar textos fixos por resources sem deixar o sistema lento nem perder a dinamicidade das telas.</li>
+        <li><strong>Como garantir a qualidade da tradução no prazo?</strong> com validação cruzada entre 3 IAs (Claude, GPT e Gemini), em vez de depender de uma única fonte.</li>
+        <li><strong>O que priorizar?</strong> o que o cliente precisava para operar, entregue rápido e funcional, dentro dos 4 meses.</li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Meu papel</h2>
       <ul class="plain">
         <li><strong>Levantamento:</strong> mapeei as necessidades do cliente e de cada um dos 5 países: idioma, moeda, fuso horário e formato de código postal.</li>
@@ -146,6 +157,17 @@
         <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><rect class="sc-paper" x="31" y="31" width="38" height="38" rx="4"/><rect class="sc-calhead" x="31" y="31" width="38" height="9" rx="4"/><path class="sc-rings" d="M40 28v6M60 28v6"/><rect class="cell pop" style="--i:0" x="35" y="44" width="13" height="9" rx="2"/><rect class="cell pop" style="--i:1" x="51" y="44" width="13" height="9" rx="2"/><rect class="cell pop" style="--i:2" x="35" y="56" width="13" height="9" rx="2"/><rect class="cell pop" style="--i:3" x="51" y="56" width="13" height="9" rx="2"/></g></svg></span><span class="num"><span data-from="0" data-to="4">4</span> meses</span><span class="label">do início à entrega</span></div>
       </div>
       <p>Depois da implantação, <strong>clientes da Alemanha e de outros países da América Latina</strong> demonstraram interesse no sistema.</p>
+      <h3>Ganhos para os clientes</h3>
+      <ul class="plain">
+        <li><strong>Operação em um só sistema:</strong> Brasil, Peru, Colômbia, Argentina e Chile, com o idioma, a moeda, o fuso e o código postal de cada país.</li>
+        <li><strong>Idiomas:</strong> o sistema ganhou inglês e espanhol além do português.</li>
+      </ul>
+      <h3>Ganhos para a empresa</h3>
+      <ul class="plain">
+        <li><strong>Contrato atendido:</strong> o sistema passou a atender a operação de um cliente grande, com atuação na América Latina, em 4 meses.</li>
+        <li><strong>Produto pronto para crescer:</strong> com os textos em resources, um novo idioma não exige mexer em cada tela.</li>
+        <li><strong>Novos mercados:</strong> depois da implantação, clientes da Alemanha e de outros países da América Latina demonstraram interesse no sistema.</li>
+      </ul>
     </section>
 
     <section>
@@ -161,6 +183,6 @@
 </div>
 </main>
 <footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-<script src="../js/main.js?v=20261209j"></script>
+<script src="../js/main.js?v=20261209k"></script>
 </body>
 </html>

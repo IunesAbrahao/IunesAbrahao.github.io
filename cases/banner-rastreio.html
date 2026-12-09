@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261209j">
-  <link rel="stylesheet" href="../css/effects.css?v=20261209j">
+  <link rel="stylesheet" href="../css/style.css?v=20261209k">
+  <link rel="stylesheet" href="../css/effects.css?v=20261209k">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -44,7 +44,7 @@
     <a class="back" href="../index.html#cases">← Todos os cases</a>
     <p class="eyebrow">Case 3 · Dados e nova fonte de valor</p>
     <h1>Banner no link de rastreio</h1>
-    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 4 min</li></ul>
     <div class="summary"><dl>
       <dt>Problema</dt><dd>Clientes pediam um jeito de aproveitar o link de rastreio, que o consumidor final já abre, para divulgar as próprias promoções.</dd>
       <dt>O que eu fiz</dt><dd>Transformei o pedido em produto e lancei em fases: piloto assistido, depois self-service com até 3 banners. Medi os cliques com SQL e Grafana.</dd>
@@ -89,6 +89,17 @@
     </section>
 
     <section>
+      <h2>Meu raciocínio</h2>
+      <ul class="plain">
+        <li><strong>O que o cliente queria de verdade?</strong> usar o link que o consumidor final já recebe para acompanhar o pedido como um espaço de divulgação das promoções da própria loja.</li>
+        <li><strong>Qual era o risco?</strong> o link de rastreio é uma parte crítica do produto. Qualquer mudança não podia atrapalhar o que já funcionava. Por isso o lançamento foi em fases, com um piloto configurado pelo Suporte para clientes selecionados.</li>
+        <li><strong>Como dar autonomia com segurança?</strong> self-service com limites claros: até 3 imagens em carrossel, um link por imagem, validação de tamanho e prévia ao lado da configuração.</li>
+        <li><strong>Como provar valor?</strong> com uma métrica simples. Acompanhei os cliques com consultas SQL e um dashboard no Grafana e cruzei com o feedback dos usuários, de contato ativo meu e de uma pesquisa do Suporte.</li>
+        <li><strong>Como transformar em venda?</strong> levando os dados para o Comercial, que passou a usá-los nas apresentações para distribuidores que entregam ao consumidor final.</li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Meu papel</h2>
       <ul class="plain">
         <li><strong>Do pedido ao requisito:</strong> transformei o pedido dos clientes, trazido pelo gerente comercial, em regras de negócio: até 3 imagens em carrossel, um link por imagem, validação de tamanho e prévia ao lado da configuração.</li>
@@ -122,10 +133,22 @@
       <h2>Resultado</h2>
       <div class="stats">
         <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><rect class="sc-banner" x="30" y="36" width="40" height="16" rx="3"/><path class="sc-ink" d="M35 42h16M35 46.5h10"/><circle class="ripple" style="--i:0" cx="58" cy="46" r="7"/><circle class="ripple" style="--i:1" cx="58" cy="46" r="7"/><circle class="ripple" style="--i:2" cx="58" cy="46" r="7"/><path class="sc-cursor" d="M57 45 l0 15 l4 -4 l3 6 l3 -1.5 l-3 -6 l5.5 -.5 z"/></g></svg></span><span class="num">~<span data-from="0" data-to="3">3</span></span><span class="label">cliques em média por banner</span></div>
-        <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><line class="sc-base" x1="30" y1="66" x2="70" y2="66"/><rect class="grow" style="--i:0" x="32" y="55" width="7" height="10" rx="1.5"/><rect class="grow" style="--i:1" x="41.5" y="49" width="7" height="16" rx="1.5"/><rect class="grow" style="--i:2" x="51" y="43" width="7" height="22" rx="1.5"/><rect class="grow up" style="--i:3" x="60.5" y="37" width="7" height="28" rx="1.5"/><path class="sc-arrow pop" style="--i:4" d="M60 34 l9 -2 l-2 9 M69 32 l-10 10"/></g></svg></span><span class="num">+<span data-from="0" data-to="15">15</span>%</span><span class="label">em vendas, relatado por um cliente</span></div>
+        <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><line class="sc-base" x1="30" y1="66" x2="70" y2="66"/><rect class="grow" style="--i:0" x="32" y="55" width="7" height="10" rx="1.5"/><rect class="grow" style="--i:1" x="41.5" y="49" width="7" height="16" rx="1.5"/><rect class="grow" style="--i:2" x="51" y="43" width="7" height="22" rx="1.5"/><rect class="grow up" style="--i:3" x="60.5" y="37" width="7" height="28" rx="1.5"/><path class="sc-arrow pop" style="--i:4" d="M60 34 l9 -2 l-2 9 M69 32 l-10 10"/></g></svg></span><span class="num">+<span data-from="0" data-to="15">15</span>%</span><span class="label">em vendas, relatado por alguns clientes (até)</span></div>
         <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><path class="sc-store" d="M27 48h14v14H27z"/><path class="sc-awning" d="M25.5 48l2.5-6h12l2.5 6z"/><path class="sc-house" d="M59 51l7-6 7 6v11H59z"/><path class="sc-road" d="M41 58 Q50 50 59 58"/><g class="move"><rect class="sc-box" x="-4" y="-4" width="8" height="8" rx="1.2"/><path class="sc-tape" d="M0 -4v8"/></g></g></svg></span><span class="num">B2C</span><span class="label">diferencial na venda para distribuidores que entregam ao consumidor final</span></div>
       </div>
-      <p class="note">O +15% foi relatado pelo cliente, não medido por nós.</p>
+      <p class="note">O +15% foi relatado por alguns clientes, não medido por nós.</p>
+      <h3>Ganhos para os clientes</h3>
+      <ul class="plain">
+        <li><strong>Novo canal de divulgação:</strong> as lojas passaram a mostrar suas promoções no link de rastreio, com média de 3 cliques por banner.</li>
+        <li><strong>Vendas:</strong> alguns clientes relataram até +15% em vendas.</li>
+        <li><strong>Autonomia:</strong> o próprio cliente sobe e troca as imagens, com validação e prévia.</li>
+      </ul>
+      <h3>Ganhos para a empresa</h3>
+      <ul class="plain">
+        <li><strong>Diferencial do produto:</strong> o banner virou um diferencial na venda do sistema.</li>
+        <li><strong>Novo perfil de cliente:</strong> os dados de cliques viraram argumento comercial na venda para distribuidores B2C.</li>
+        <li><strong>Sem quebrar o core:</strong> o lançamento em fases protegeu o link de rastreio, uma parte crítica do produto.</li>
+      </ul>
     </section>
 
     <section>
@@ -141,6 +164,6 @@
 </div>
 </main>
 <footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-<script src="../js/main.js?v=20261209j"></script>
+<script src="../js/main.js?v=20261209k"></script>
 </body>
 </html>
