@@ -106,10 +106,58 @@
   }, { threshold: 0.6 });
   $$("[data-to]").forEach(function (el) { countIO.observe(el); });
 
-  /* ---------- Mini gráficos: as barras crescem ao aparecer ---------- */
+  /* ---------- Resultados: relógios voltam no tempo e anéis se ajustam ---------- */
+  function fmtMin(m) {
+    m = Math.round(m);
+    if (m < 60) return m + "min";
+    var h = Math.floor(m / 60), r = m % 60;
+    if (!r) return h + "h";
+    return h + "h" + (r < 10 ? "0" : "") + r;
+  }
+  function playViz(v) {
+    if (v._busy) return;
+    var isClock = v.classList.contains("clock");
+    var from = parseFloat(isClock ? v.dataset.minFrom : v.dataset.ringFrom);
+    var to = parseFloat(isClock ? v.dataset.minTo : v.dataset.ringTo);
+    var delta = v.dataset.mode === "delta";
+    var hour = v.querySelector(".c-hour"), min = v.querySelector(".c-min"), read = v.querySelector(".c-read");
+    var arc = v.querySelector(".r-val");
+    function draw(x) {
+      if (isClock) {
+        /* ponteiros giram ao contrário: o relógio volta no tempo */
+        min.setAttribute("transform", "rotate(" + (x * 6) + " 50 50)");
+        hour.setAttribute("transform", "rotate(" + (x * 0.5) + " 50 50)");
+        read.textContent = delta ? (Math.round(from - x) ? "−" + fmtMin(from - x) : "0min") : fmtMin(x);
+      } else {
+        arc.setAttribute("stroke-dasharray", x.toFixed(2) + " 100");
+      }
+    }
+    v.classList.remove("done");
+    if (reduce) { draw(to); v.classList.add("done"); return; }
+    v._busy = true;
+    var dur = isClock ? 2400 : 1600, t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var ease = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      draw(from + (to - from) * ease);
+      if (k < 1) requestAnimationFrame(step);
+      else { v.classList.add("done"); v._busy = false; }
+    }
+    draw(from);
+    setTimeout(function () { requestAnimationFrame(step); }, 250);
+  }
+  $$(".viz").forEach(function (v) {
+    var btn = v.closest(".stat");
+    if (btn) btn.addEventListener("mouseenter", function () { playViz(v); });
+  });
   var drawIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("drawn"); drawIO.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add("drawn");
+        $$(".viz", e.target).forEach(playViz);
+        drawIO.unobserve(e.target);
+      }
     });
   }, { threshold: 0.25 });
   $$(".stats").forEach(function (el) { drawIO.observe(el); });
