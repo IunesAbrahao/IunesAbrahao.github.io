@@ -272,6 +272,10 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 #como-trabalho { --split: 0px; --ratio: 1; }
 #como-trabalho::before { background-image: url(../img/como-trabalho.webp); opacity: .42; }
 [data-theme="dark"] #como-trabalho::before { opacity: .3; filter: invert(1) hue-rotate(180deg) saturate(1.1); }
+#cases { --split: 0px; --ratio: 1; }
+#cases::before { background-image: url(../img/cases.webp); opacity: .4; }
+/* no escuro usa a versão sem o fundo branco */
+[data-theme="dark"] #cases::before { background-image: url(../img/cases-escuro.webp); opacity: .3; filter: saturate(.85); }
 /* princípios ganham um vidro leve para ler bem sobre a imagem */
 #como-trabalho .principle { background: color-mix(in srgb, var(--surface) 78%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 0 var(--radius) var(--radius) 0; padding: .8rem 1rem .8rem 1.1rem; }@media (max-width: 879px) {
   .bg-side::before {
@@ -282,6 +286,7 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   }
   #ferramentas::before { opacity: .14; height: 520px; }
   #como-trabalho::before { opacity: .22; height: 520px; background-position: 50% 30%; }
+  #cases::before { opacity: .2; height: 560px; background-position: 50% 20%; }
   [data-theme="dark"] #como-trabalho::before { opacity: .14; }
   [data-theme="dark"] .bg-side::before { opacity: .18; }
   [data-theme="dark"] #ferramentas::before { opacity: .14; }
