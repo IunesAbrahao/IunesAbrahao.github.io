@@ -334,7 +334,7 @@
     box.className = "toc-art";
     box.setAttribute("aria-hidden", "true");
     /* cases com imagem própria usam a imagem; os demais ficam com o desenho */
-    var photos = { "ca-route": "../img/toc-roteirizacao.webp" };
+    var photos = { "ca-route": "../img/toc-roteirizacao-2.webp" };
     if (photos[key]) {
       box.classList.add("has-img");
       box.innerHTML = '<img src="' + photos[key] + '" alt="" loading="lazy" decoding="async">';
