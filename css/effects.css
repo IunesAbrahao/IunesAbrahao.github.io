@@ -67,16 +67,19 @@ button.stat:hover, button.stat:focus-visible, button.stat.open { transform: tran
 .stat .hint { display: block; margin-top: .5rem; font-size: .78rem; font-weight: 700; color: var(--blue); opacity: .8; }
 .stat .detail {
   position: absolute; inset: 0; padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: center; gap: .35rem;
-  background: var(--detail-bg); color: var(--detail-fg); font-size: .9rem; line-height: 1.45;
-  transform: translateY(101%); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+  /* painel claro e clean: superfície translúcida com desfoque e um filete de destaque à esquerda */
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--text); font-size: .9rem; line-height: 1.5;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-left: 3px solid var(--c-after); border-radius: inherit; padding-left: 1.2rem;
+  opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
 }
-.stat .detail strong { color: var(--detail-accent); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
-button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .detail { transform: none; }
+.stat .detail strong { color: var(--green); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; }
+button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .detail { opacity: 1; transform: none; }
 @media (hover: none) { .stat .hint::after { content: " (toque)"; } }
 /* Celular: o detalhe abre embaixo do número, em vez de cobrir o cartão */
 @media (max-width: 719px) {
   .stats { grid-template-columns: 1fr; }
-  .stat .detail { position: static; transform: none; display: none; background: none; color: var(--text); padding: .6rem 0 0; font-size: .88rem; }
+  .stat .detail { position: static; transform: none; opacity: 1; display: none; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-left: 0; border-radius: 0; color: var(--text); padding: .6rem 0 0; font-size: .88rem; }
   .stat .detail strong { color: var(--green); }
   button.stat.open .detail { display: flex; }
 }
