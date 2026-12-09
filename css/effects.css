@@ -162,9 +162,12 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
     font-size: .9rem; border-left: 2px solid var(--border); padding-left: 1rem;
   }
   .toc p { font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .toc a { display: block; padding: .3rem 0; color: var(--muted); text-decoration: none; transition: color .2s, transform .2s; }
-  .toc a:hover { color: var(--blue); transform: translateX(3px); }
-  .toc a.active { color: var(--blue); font-weight: 700; }
+  /* itens em "pílula": o ativo ganha fundo arredondado, como um menu lateral */
+  .toc { padding-left: .55rem; }
+  .toc p { padding-left: .6rem; }
+  .toc a { display: block; margin: 2px 0; padding: .38rem .6rem; border-radius: 9px; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
+  .toc a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .toc a.active { color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--text) 9%, transparent); }
   /* o índice é fixo à direita: o conteúdo do case reserva esse espaço para nada passar por baixo dele */
   .has-toc main .wrap > * { max-width: calc(100% - 250px); }
 }
