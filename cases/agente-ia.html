@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Agente de IA para documentação · Iunes Abrahão Filho</title>
+  <meta name="description" content="Um GPT treinado com as regras de negócio que gera histórias, especificações, casos de teste e release notes, e aponta lacunas. Documentação de 2–3 h para minutos.">
+  <link rel="canonical" href="https://iunesabrahao.github.io/cases/agente-ia.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iunesabrahao.github.io/cases/agente-ia.html">
+  <meta property="og:title" content="Case: agente de IA para documentação de produto">
+  <meta property="og:description" content="Histórias, especificação técnica, casos de teste e release notes a partir de um prompt: de 2–3 h para minutos.">
+  <meta property="og:image" content="https://iunesabrahao.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/effects.css">
+  <meta name="theme-color" content="#f6f9f8">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">Iunes Abrahão Filho</a><nav class="topnav" aria-label="Seções"><a href="../index.html#cases">Cases</a><a href="../index.html#contato">Contato</a></nav></div></header>
+
+<main id="conteudo">
+<div class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#cases">← Todos os cases</a>
+    <p class="eyebrow">Case 2 · IA aplicada a produto</p>
+    <h1>Agente de IA para documentação</h1>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <div class="summary"><dl>
+      <dt>Problema</dt><dd>Cada documento levava de 2 a 3 horas para escrever, corria o risco de contradizer o sistema e podia sair com partes faltando.</dd>
+      <dt>O que eu fiz</dt><dd>Criei um GPT que conhece as regras de negócio. A partir de um prompt, ele escreve 4 tipos de documento e aponta lacunas e inconsistências.</dd>
+      <dt>Resultado</dt><dd>De 2–3 h para alguns minutos por documento. Depois dos 2 primeiros meses de ajustes, passou a precisar só de pequenas correções, e outro PO adotou.</dd>
+    </dl></div>
+  </section>
+
+  <div class="case-body">
+    <section>
+      <h2>Contexto</h2>
+      <p>Como PO de um SaaS de logística, eu escrevia histórias de usuário, especificações técnicas, casos de teste e release notes. Tudo precisava seguir um fluxo operacional cheio de regras de negócio.</p>
+    </section>
+
+    <section>
+      <h2>Problema</h2>
+      <ul class="plain">
+        <li><strong>Tempo:</strong> de 2 a 3 horas para escrever cada documento.</li>
+        <li><strong>Consistência:</strong> o documento podia contradizer o que o sistema faz de verdade.</li>
+        <li><strong>Completude:</strong> era fácil esquecer um cenário ou uma regra e entregar ao time um documento incompleto.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Como o agente funciona</h2>
+      <div class="flow" role="group" aria-label="Fluxo do agente de IA">
+        <div class="flow-col">
+          <h3>Base de conhecimento</h3>
+          <ul>
+            <li>Documento de regras de negócio<small>escrito por mim, atualizado a cada 15 dias</small></li>
+            <li>Documentações antigas<small>padrão de escrita e formatação</small></li>
+            <li>Histórias em BDD<small>as que escrevi nos últimos 2 meses</small></li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-col core">
+          <h3>GPT personalizado</h3>
+          <ul>
+            <li>Gera o documento a partir de um prompt</li>
+            <li>Identifica lacunas</li>
+            <li>Faz perguntas complementares</li>
+            <li>Aponta inconsistências com as regras</li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-col">
+          <h3>Documentos gerados</h3>
+          <ul>
+            <li>Histórias de usuário</li>
+            <li>Especificação técnica</li>
+            <li>Casos de teste</li>
+            <li>Release notes</li>
+          </ul>
+        </div>
+      </div>
+      <p class="flow-loop"><strong>Validação humana:</strong> eu releio cada história gerada contra as regras de negócio e, a cada 15 dias, valido com o time de desenvolvimento. O que muda volta para a base de regras.</p>
+    </section>
+
+    <section>
+      <h2>Meu papel</h2>
+      <p>Iniciativa minha, do desenho à manutenção. Eu criei o agente, escrevi e mantenho o documento de regras de negócio, fiz os refinamentos e valido o que ele gera.</p>
+      <p>Depois que o agente estabilizou, <strong>outro PO passou a usar</strong> também.</p>
+    </section>
+
+    <section>
+      <h2>Decisões e trade-offs</h2>
+      <div class="decision"><p><strong>Uma fonte única de regras, sempre atualizada.</strong> Em vez de confiar na memória do modelo, criei um documento com todas as regras de negócio e o atualizo a cada 15 dias. Consistência vem antes de velocidade.</p></div>
+      <div class="decision"><p><strong>Ensinar pelo exemplo.</strong> Documentações antigas e histórias em BDD recentes mostram ao agente como o time escreve. O resultado já sai no padrão da casa.</p></div>
+      <div class="decision"><p><strong>Um agente que pergunta, não só escreve.</strong> Ele aponta lacunas e inconsistências e faz perguntas. Isso me ajudou a refinar regras de negócio e a não entregar documentos com partes faltando.</p></div>
+      <div class="decision"><p><strong>Investir antes de confiar.</strong> Os 2 primeiros meses foram de muitos refinamentos nas regras. Aceitei esse custo inicial para depois gerar documentos que precisam só de pequenos ajustes.</p></div>
+      <div class="decision"><p><strong>IA como rascunho, não como palavra final.</strong> Todo documento passa pela minha revisão, e a validação quinzenal com os devs garante que a documentação não contradiz o sistema.</p></div>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat"><span class="num">2–3 h → min</span><span class="label">para escrever um documento completo</span></div>
+        <div class="stat"><span class="num"><span data-from="0" data-to="4">4</span> tipos</span><span class="label">de documento: histórias, especificação, testes e release notes</span></div>
+        <div class="stat"><span class="num"><span data-from="0" data-to="2">2</span> POs</span><span class="label">usando o agente no dia a dia</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>O que aprendi</h2>
+      <p><strong>Um agente de IA também é um produto.</strong> Precisa de uma base atualizada, de um ciclo de feedback e de tempo para amadurecer. Os 2 primeiros meses de refinamento foram o que tornou o resto possível.</p>
+      <p><strong>O maior ganho não foi só velocidade.</strong> As perguntas e os alertas de lacunas melhoraram a qualidade das regras de negócio, não apenas o tempo de escrita.</p>
+    </section>
+
+    <section class="next-case"><a href="roteirizacao.html">← Roteirização</a><a href="banner-rastreio.html">Próximo: Banner no link de rastreio →</a></section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

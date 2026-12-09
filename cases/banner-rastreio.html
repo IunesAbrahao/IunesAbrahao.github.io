@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Banner no link de rastreio · Iunes Abrahão Filho</title>
+  <meta name="description" content="O link de rastreio virou vitrine para o cliente final: lançamento em fases, ~3 cliques por banner, um cliente relatou +15% em vendas e o recurso virou argumento de venda para distribuidores.">
+  <link rel="canonical" href="https://iunesabrahao.github.io/cases/banner-rastreio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iunesabrahao.github.io/cases/banner-rastreio.html">
+  <meta property="og:title" content="Case: banner promocional no link de rastreio">
+  <meta property="og:description" content="~3 cliques por banner, um cliente relatou +15% em vendas e o recurso virou diferencial de venda.">
+  <meta property="og:image" content="https://iunesabrahao.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/effects.css">
+  <meta name="theme-color" content="#f6f9f8">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">Iunes Abrahão Filho</a><nav class="topnav" aria-label="Seções"><a href="../index.html#cases">Cases</a><a href="../index.html#contato">Contato</a></nav></div></header>
+
+<main id="conteudo">
+<div class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#cases">← Todos os cases</a>
+    <p class="eyebrow">Case 3 · Dados e nova fonte de valor</p>
+    <h1>Banner no link de rastreio</h1>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <div class="summary"><dl>
+      <dt>Problema</dt><dd>Clientes pediam um jeito de aproveitar o link de rastreio, que o consumidor final já abre, para divulgar as próprias promoções.</dd>
+      <dt>O que eu fiz</dt><dd>Transformei o pedido em produto e lancei em fases: piloto assistido, depois self-service com até 3 banners. Medi os cliques com SQL e Grafana.</dd>
+      <dt>Resultado</dt><dd>Média de 3 cliques por banner, e um cliente relatou +15% em vendas. O recurso virou argumento de venda para distribuidores que entregam ao consumidor final.</dd>
+    </dl></div>
+  </section>
+
+  <div class="case-body">
+    <section>
+      <h2>Contexto</h2>
+      <p>Quando uma entrega sai, o consumidor final recebe um link para acompanhar o pedido. Alguns clientes pediram para usar esse espaço para divulgar promoções da própria loja. O gerente comercial levou a ideia ao produto.</p>
+    </section>
+
+    <section>
+      <h2>Problema</h2>
+      <p>O link de rastreio é uma parte crítica do produto. O desafio era <strong>abrir espaço para promoções sem atrapalhar o rastreio</strong> que já funcionava, e de um jeito que o próprio cliente pudesse gerenciar sozinho.</p>
+    </section>
+
+    <section>
+      <h2>Como ficou</h2>
+      <div class="mock">
+        <div class="mock-panel" role="img" aria-label="Painel de configuração com 3 espaços de imagem, cada um com seu link e validação de tamanho">
+          <h3>Banner do rastreio</h3>
+          <div class="slot"><span class="thumb">1</span><span class="field"><b>promo-verao.png</b>loja-exemplo.com/verao · <span class="ok">✓ tamanho ok</span></span></div>
+          <div class="slot"><span class="thumb">2</span><span class="field"><b>frete-gratis.png</b>loja-exemplo.com/frete · <span class="ok">✓ tamanho ok</span></span></div>
+          <div class="slot empty"><span class="thumb">+</span><span class="field"><b>Imagem 3 (opcional)</b>até 3 imagens em carrossel</span></div>
+        </div>
+        <div class="phone" role="img" aria-label="Prévia do link de rastreio no celular, com o status da entrega e o banner promocional em carrossel">
+          <div class="bar"></div>
+          <div class="status">Seu pedido está a caminho</div>
+          <div class="sub">Pedido #00000 · Loja Exemplo</div>
+          <ul class="track">
+            <li class="done">Pedido coletado</li>
+            <li class="done">Saiu para entrega</li>
+            <li>Entregue</li>
+          </ul>
+          <div class="promo"><b>Verão Loja Exemplo</b><span>Até 30% off no seu próximo pedido</span><br><span class="cta">Ver ofertas</span></div>
+          <div class="carousel-dots"><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="note">À esquerda, a configuração: até 3 imagens, um link por imagem e validação de tamanho. À direita, a prévia que o usuário via ao lado da configuração. Ilustração com dados fictícios.</p>
+    </section>
+
+    <section>
+      <h2>Meu papel e o do time</h2>
+      <div class="roles">
+        <div><h3>O que eu fiz</h3><ul class="plain"><li>Requisitos e regras de negócio: limite de 3 imagens, link por imagem, validação de tamanho e prévia</li><li>Plano de lançamento em fases</li><li>Consultas SQL e dashboard no Grafana</li><li>Contato ativo com clientes para colher resultados</li></ul></div>
+        <div><h3>O que o time fez</h3><ul class="plain"><li>Comercial: trouxe a ideia e usou os dados nas vendas</li><li>Devs, tech lead e QAs: construção e testes</li><li>Suporte: configurou o piloto e fez pesquisa com clientes</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Linha do tempo</h2>
+      <ol class="steps">
+        <li><h3>Pedido</h3><p>Clientes pedem, e o gerente comercial leva a ideia ao produto.</p></li>
+        <li><h3>Piloto assistido</h3><p>O Suporte configura para clientes selecionados e valida que o rastreio segue intacto.</p></li>
+        <li><h3>Self-service</h3><p>O usuário sobe até 3 imagens, com link, validação e prévia.</p></li>
+        <li><h3>Medição e venda</h3><p>Cliques no Grafana viram argumento comercial.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Decisões e trade-offs</h2>
+      <div class="decision"><p><strong>Lançar em fases para proteger o que já funcionava.</strong> Antes de liberar para todos, o Suporte configurou os banners para clientes selecionados. Assim confirmamos que o link de rastreio continuava funcionando e ajustamos o que foi preciso.</p></div>
+      <div class="decision"><p><strong>Self-service com limites claros.</strong> Até 3 imagens em carrossel, cada uma com seu link. O sistema valida o tamanho da imagem e mostra uma prévia ao lado. O cliente ganha autonomia sem abrir chamado, e o rastreio não quebra.</p></div>
+      <div class="decision"><p><strong>Uma métrica simples, bem usada.</strong> Acompanhei só os cliques, com SQL e Grafana. Não foi preciso mudar o produto por causa dos dados, mas eles viraram argumento nas apresentações comerciais.</p></div>
+      <div class="decision"><p><strong>Número com fonte.</strong> Os resultados de vendas vieram de contato ativo meu com os clientes e de uma pesquisa feita pelo Suporte.</p></div>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat"><span class="num">~<span data-from="0" data-to="3">3</span></span><span class="label">cliques em média por banner</span></div>
+        <div class="stat"><span class="num">+<span data-from="0" data-to="15">15</span>%</span><span class="label">em vendas, relatado por um cliente</span></div>
+        <div class="stat"><span class="num">B2C</span><span class="label">diferencial na venda para distribuidores que entregam ao consumidor final</span></div>
+      </div>
+      <p class="note">O +15% foi relatado pelo cliente, não medido por nós.</p>
+    </section>
+
+    <section>
+      <h2>O que aprendi</h2>
+      <p><strong>Um recurso pequeno pode virar argumento de venda.</strong> O banner nasceu de um pedido de clientes e acabou ajudando o Comercial a vender para um novo perfil: distribuidores B2C.</p>
+      <p><strong>Lançar em fases dá segurança para inovar em partes críticas do produto.</strong> O piloto assistido permitiu ajustar sem arriscar o rastreio.</p>
+    </section>
+
+    <section class="next-case"><a href="agente-ia.html">← Agente de IA</a><a href="internacionalizacao.html">Próximo: Internacionalização →</a></section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

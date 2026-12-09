@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Internacionalização em 4 meses · Iunes Abrahão Filho</title>
+  <meta name="description" content="Um cliente grande com operação em toda a América Latina: SaaS de logística pronto para 5 países, em inglês e espanhol, em 4 meses.">
+  <link rel="canonical" href="https://iunesabrahao.github.io/cases/internacionalizacao.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iunesabrahao.github.io/cases/internacionalizacao.html">
+  <meta property="og:title" content="Case: internacionalização de um SaaS em 4 meses">
+  <meta property="og:description" content="5 países, inglês e espanhol, moeda, fuso e código postal por país, entregue em 4 meses.">
+  <meta property="og:image" content="https://iunesabrahao.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/effects.css">
+  <meta name="theme-color" content="#f6f9f8">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">Iunes Abrahão Filho</a><nav class="topnav" aria-label="Seções"><a href="../index.html#cases">Cases</a><a href="../index.html#contato">Contato</a></nav></div></header>
+
+<main id="conteudo">
+<div class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#cases">← Todos os cases</a>
+    <p class="eyebrow">Case 4 · Expansão de produto</p>
+    <h1>Internacionalização em 4 meses</h1>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <div class="summary"><dl>
+      <dt>Problema</dt><dd>Um cliente grande contratou o sistema, mas sua operação abrangia toda a América Latina. O produto só funcionava em português e no padrão brasileiro.</dd>
+      <dt>O que eu fiz</dt><dd>Levantei as necessidades e priorizei para entregar rápido e funcional: textos fora do código, tradução para inglês e espanhol e regras por país.</dd>
+      <dt>Resultado</dt><dd>Operação do cliente atendida em 5 países, em 4 meses. Depois da implantação, clientes da Alemanha e de outros países da América Latina demonstraram interesse.</dd>
+    </dl></div>
+  </section>
+
+  <div class="case-body">
+    <section>
+      <h2>Contexto</h2>
+      <p>Fechamos a contratação de um cliente grande. Ele precisava gerenciar entregas e operação no <strong>Brasil, Peru, Colômbia, Argentina e Chile</strong>, num único sistema.</p>
+    </section>
+
+    <section>
+      <h2>Problema</h2>
+      <p>Não bastava traduzir. Muitos textos, como botões e labels, estavam <strong>escritos direto no código</strong> (hard coded). Além do idioma, cada país tem sua moeda, seu fuso horário e seu formato de código postal.</p>
+      <p>E tudo isso precisava ficar pronto rápido, sem deixar o sistema mais lento.</p>
+    </section>
+
+    <section>
+      <h2>O que muda quando o produto troca de idioma</h2>
+      <div class="i18n-demo">
+        <div class="lang-switch" role="group" aria-label="Escolher idioma da demonstração">
+          <button type="button" data-lang="pt" aria-pressed="true">Português</button>
+          <button type="button" data-lang="es" aria-pressed="false">Español</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <h3 data-pt="Roteirização" data-es="Planificación de rutas" data-en="Route planning">Roteirização</h3>
+        <div class="demo-ui" aria-live="polite">
+          <div class="demo-field"><small data-pt="Entregas sem rota" data-es="Entregas sin ruta" data-en="Unrouted deliveries">Entregas sem rota</small><b>12</b></div>
+          <div class="demo-field"><small data-pt="Veículo" data-es="Vehículo" data-en="Vehicle">Veículo</small><b data-pt="Carga seca · 800 kg" data-es="Carga seca · 800 kg" data-en="Dry cargo · 800 kg">Carga seca · 800 kg</b></div>
+          <div class="demo-field"><small data-pt="Região" data-es="Región" data-en="Region">Região</small><b data-pt="Zona Norte" data-es="Zona Norte" data-en="North Zone">Zona Norte</b></div>
+          <div class="demo-field"><small data-pt="Previsão de chegada" data-es="Llegada estimada" data-en="Estimated arrival">Previsão de chegada</small><b>14:30</b></div>
+        </div>
+        <div class="demo-actions">
+          <span data-pt="Roteirizar" data-es="Planificar" data-en="Plan routes">Roteirizar</span>
+          <span data-pt="Enviar ao motorista" data-es="Enviar al conductor" data-en="Send to driver">Enviar ao motorista</span>
+        </div>
+      </div>
+      <p class="note">Toque nos idiomas para ver a troca. Demonstração ilustrativa, com textos e dados fictícios. Antes, cada um desses textos estava fixo no código. Depois, todos viraram resources.</p>
+
+      <div class="table-wrap">
+        <table class="countries">
+          <caption class="sr-only">Exemplos do que muda por país</caption>
+          <thead><tr><th>País</th><th>Moeda</th><th>Fuso (UTC)</th><th>Código postal</th></tr></thead>
+          <tbody>
+            <tr><td>Brasil</td><td>Real (R$)</td><td>UTC−3 (principal)</td><td><code>00000-000</code></td></tr>
+            <tr><td>Peru</td><td>Sol (S/)</td><td>UTC−5</td><td><code>00000</code></td></tr>
+            <tr><td>Colômbia</td><td>Peso colombiano ($)</td><td>UTC−5</td><td><code>000000</code></td></tr>
+            <tr><td>Argentina</td><td>Peso argentino ($)</td><td>UTC−3</td><td><code>A0000AAA</code></td></tr>
+            <tr><td>Chile</td><td>Peso chileno ($)</td><td>UTC−4 / UTC−3</td><td><code>0000000</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Formatos públicos de cada país, mostrados como exemplo do tipo de regra tratada. Não é a configuração interna do sistema.</p>
+    </section>
+
+    <section>
+      <h2>Meu papel e o do time</h2>
+      <div class="roles">
+        <div><h3>O que eu liderei</h3><ul class="plain"><li>Levantamento de todas as necessidades do cliente e de cada país</li><li>Priorização para entregar rápido e funcional</li><li>Regras de máscara de endereço, fuso e moeda</li><li>Validação das traduções com 3 IAs</li></ul></div>
+        <div><h3>O que o time fez</h3><ul class="plain"><li>2 devs e 1 tech lead: textos em resources e regras por país</li><li>2 QAs: testes nos idiomas e países</li><li>1 scrum master: facilitação</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Linha do tempo</h2>
+      <ol class="steps">
+        <li><h3>Mapear</h3><p>Levantar cada texto fixo no código: botões, labels e mensagens.</p></li>
+        <li><h3>Extrair</h3><p>Transformar tudo em resources, sem perder a dinamicidade da tela.</p></li>
+        <li><h3>Traduzir</h3><p>Inglês e espanhol, com validação cruzada entre Claude, GPT e Gemini.</p></li>
+        <li><h3>Regionalizar</h3><p>Códigos postais, fuso (UTC) e moeda por país. Implantação nos 5 países.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Decisões e trade-offs</h2>
+      <div class="decision"><p><strong>Resolver a base, não só a tela.</strong> Em vez de traduzir tela por tela, tiramos todos os textos do código e criamos resources. Deu mais trabalho no início, mas deixou o produto pronto para qualquer novo idioma.</p></div>
+      <div class="decision"><p><strong>Desempenho também é requisito.</strong> A maior dificuldade foi trocar textos fixos por resources mantendo o sistema dinâmico, sem deixá-lo lento.</p></div>
+      <div class="decision"><p><strong>País é mais que idioma.</strong> Além da tradução, adaptamos as máscaras de endereço para os códigos postais de cada país e diferenciamos fuso horário (UTC) e moeda.</p></div>
+      <div class="decision"><p><strong>Tradução validada em três fontes.</strong> Os textos em inglês e espanhol passaram por validação cruzada entre Claude, GPT e Gemini, em vez de depender de uma única ferramenta.</p></div>
+      <div class="decision"><p><strong>Prioridade no que o cliente precisava para operar.</strong> O escopo foi priorizado para entregar rápido e funcional ao cliente, dentro dos 4 meses.</p></div>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat"><span class="num"><span data-from="0" data-to="5">5</span> países</span><span class="label">Brasil, Peru, Colômbia, Argentina e Chile</span></div>
+        <div class="stat"><span class="num">+<span data-from="0" data-to="2">2</span> idiomas</span><span class="label">inglês e espanhol</span></div>
+        <div class="stat"><span class="num"><span data-from="0" data-to="4">4</span> meses</span><span class="label">do início à entrega</span></div>
+      </div>
+      <p>Depois da implantação, <strong>clientes da Alemanha e de outros países da América Latina</strong> demonstraram interesse no sistema.</p>
+    </section>
+
+    <section>
+      <h2>O que aprendi</h2>
+      <p><strong>Internacionalizar começa no código, não na tradução.</strong> O maior esforço foi tirar textos fixos do código. Tratar textos como resources desde o início teria encurtado esse caminho. É uma regra que levo para qualquer produto novo.</p>
+      <p><strong>Um cliente grande pode abrir mercado.</strong> Uma entrega feita para um cliente virou porta de entrada para interesse de outros países.</p>
+    </section>
+
+    <section class="next-case"><a href="banner-rastreio.html">← Banner no rastreio</a><a href="personalizacao.html">Próximo: Personalização e acesso →</a></section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

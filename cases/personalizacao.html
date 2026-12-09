@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Personalização e controle de acesso · Iunes Abrahão Filho</title>
+  <meta name="description" content="Marca do cliente, relatórios por perfil e grupos de acesso: o sistema passou a ser visto como do cliente. Associado à queda do churn anual de 53% para 30%.">
+  <link rel="canonical" href="https://iunesabrahao.github.io/cases/personalizacao.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iunesabrahao.github.io/cases/personalizacao.html">
+  <meta property="og:title" content="Case: personalização, controle de acesso e churn de 53% para 30%">
+  <meta property="og:description" content="Identidade e confiança no produto: marca do cliente, relatórios por perfil e grupos de acesso.">
+  <meta property="og:image" content="https://iunesabrahao.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/effects.css">
+  <meta name="theme-color" content="#f6f9f8">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">Iunes Abrahão Filho</a><nav class="topnav" aria-label="Seções"><a href="../index.html#cases">Cases</a><a href="../index.html#contato">Contato</a></nav></div></header>
+
+<main id="conteudo">
+<div class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#cases">← Todos os cases</a>
+    <p class="eyebrow">Case 5 · Retenção</p>
+    <h1>Personalização e controle de acesso</h1>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 2 min</li></ul>
+    <div class="summary"><dl>
+      <dt>Problema</dt><dd>O sistema não tinha nenhuma personalização. Para o cliente, era uma ferramenta de terceiros, e quem precisava restringir acessos não tinha como.</dd>
+      <dt>O que eu fiz</dt><dd>Liderei três frentes configuráveis pelo próprio cliente: a marca dele no sistema, relatórios por perfil de download e grupos de acesso por tela e função.</dd>
+      <dt>Resultado</dt><dd>O cliente passou a ver o sistema como dele e a confiar mais no produto. Junto das demais melhorias, isso está associado à queda do churn anual de 53% para 30%.</dd>
+    </dl></div>
+  </section>
+
+  <div class="case-body">
+    <section>
+      <h2>Contexto</h2>
+      <p>Clientes de logística usam o sistema todos os dias, com equipes de perfis diferentes. Alguns, como os do ramo farmacêutico, têm exigências fortes de controle e segurança.</p>
+    </section>
+
+    <section>
+      <h2>Problema</h2>
+      <ul class="plain">
+        <li><strong>Sem identidade:</strong> o sistema era igual para todos. O cliente o via como algo terceirizado, não como parte da operação dele.</li>
+        <li><strong>Sem controle:</strong> não dava para limitar o que cada usuário via ou fazia. Isso pesava na confiança, principalmente onde há risco de fraude.</li>
+        <li><strong>Relatórios iguais para todos:</strong> cada área precisava de uma visão diferente dos dados.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>O que o cliente passou a configurar</h2>
+      <div class="tabs-demo">
+        <div role="tablist" aria-label="Frentes de personalização">
+          <button role="tab" id="tab-marca" aria-controls="p-marca" aria-selected="true" tabindex="0">Marca</button>
+          <button role="tab" id="tab-rel" aria-controls="p-rel" aria-selected="false" tabindex="-1">Relatórios</button>
+          <button role="tab" id="tab-acesso" aria-controls="p-acesso" aria-selected="false" tabindex="-1">Acessos</button>
+        </div>
+
+        <div role="tabpanel" id="p-marca" aria-labelledby="tab-marca">
+          <div class="grid2">
+            <div>
+              <h4>Cor padrão do sistema</h4>
+              <div class="swatches" role="group" aria-label="Escolher cor da marca">
+                <button type="button" data-color="#2b5f8a" style="background:#2b5f8a" aria-pressed="true" aria-label="Azul"></button>
+                <button type="button" data-color="#2d6b4f" style="background:#2d6b4f" aria-pressed="false" aria-label="Verde"></button>
+                <button type="button" data-color="#6a4c93" style="background:#6a4c93" aria-pressed="false" aria-label="Roxo"></button>
+                <button type="button" data-color="#b5562b" style="background:#b5562b" aria-pressed="false" aria-label="Laranja"></button>
+              </div>
+              <p class="note">Também personalizáveis: tela de login, imagem de acesso e logotipo.</p>
+            </div>
+            <div class="login-preview" role="img" aria-label="Prévia da tela de login com a cor e o logotipo do cliente">
+              <div class="hero-img"></div>
+              <div class="body">
+                <span class="logo">TE</span>
+                <b>Transportadora Exemplo</b>
+                <div class="inp">usuário</div>
+                <div class="inp">senha</div>
+                <div class="go">Entrar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p-rel" aria-labelledby="tab-rel" hidden>
+          <div class="grid2">
+            <div>
+              <h4>Perfil de download: "Financeiro"</h4>
+              <div class="checks">
+                <label><input type="checkbox" value="Pedido" checked> Pedido</label>
+                <label><input type="checkbox" value="Cliente" checked> Cliente</label>
+                <label><input type="checkbox" value="Endereço"> Endereço</label>
+                <label><input type="checkbox" value="Motorista"> Motorista</label>
+                <label><input type="checkbox" value="Status"> Status</label>
+                <label><input type="checkbox" value="Data de entrega" checked> Data de entrega</label>
+                <label><input type="checkbox" value="Valor do frete" checked> Valor do frete</label>
+                <label><input type="checkbox" value="Km rodados"> Km rodados</label>
+              </div>
+            </div>
+            <div>
+              <h4>Colunas do relatório</h4>
+              <div class="cols" aria-live="polite"></div>
+              <p class="note">Cada perfil vira uma visão de download. O cliente pode criar quantos perfis quiser, com um, vários ou todos os campos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p-acesso" aria-labelledby="tab-acesso" hidden>
+          <h4>Grupos de acesso, criados pelo usuário master</h4>
+          <div class="table-wrap" style="margin:0">
+            <table class="perm">
+              <thead><tr><th>Tela / função</th><th>Master</th><th>Coordenação</th><th>Operação</th></tr></thead>
+              <tbody>
+                <tr><td>Roteirização</td><td><label><input type="checkbox" checked disabled aria-label="Master: Roteirização"></label></td><td><label><input type="checkbox" checked aria-label="Coordenação: Roteirização"></label></td><td><label><input type="checkbox" checked aria-label="Operação: Roteirização"></label></td></tr>
+                <tr><td>Relatórios</td><td><label><input type="checkbox" checked disabled aria-label="Master: Relatórios"></label></td><td><label><input type="checkbox" checked aria-label="Coordenação: Relatórios"></label></td><td><label><input type="checkbox" aria-label="Operação: Relatórios"></label></td></tr>
+                <tr><td>Financeiro</td><td><label><input type="checkbox" checked disabled aria-label="Master: Financeiro"></label></td><td><label><input type="checkbox" aria-label="Coordenação: Financeiro"></label></td><td><label><input type="checkbox" aria-label="Operação: Financeiro"></label></td></tr>
+                <tr><td>Configurações</td><td><label><input type="checkbox" checked disabled aria-label="Master: Configurações"></label></td><td><label><input type="checkbox" aria-label="Coordenação: Configurações"></label></td><td><label><input type="checkbox" aria-label="Operação: Configurações"></label></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Cada usuário vê só o que deve ver. Para quem trabalha com farmacêuticos, isso significa mais credibilidade e menos risco de fraude.</p>
+        </div>
+      </div>
+      <p class="note">Demonstração interativa com dados fictícios. Clique nas abas, nas cores e nos campos.</p>
+    </section>
+
+    <section>
+      <h2>Meu papel e o do time</h2>
+      <div class="roles">
+        <div><h3>O que eu liderei</h3><ul class="plain"><li>Identificar a personalização e o controle de acesso como alavancas de retenção</li><li>Definir o que seria configurável: marca, relatórios e acessos</li><li>Regras de negócio, histórias e critérios de aceite</li><li>Priorização e lançamento</li></ul></div>
+        <div><h3>O que o time fez</h3><ul class="plain"><li>2 devs e 1 tech lead: implementação</li><li>2 QAs: testes</li><li>1 scrum master: facilitação</li><li>Implantação: treinamento dos clientes</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Decisões e trade-offs</h2>
+      <div class="decision"><p><strong>Identidade gera pertencimento.</strong> Com as cores, a tela de login, a imagem e o logotipo do cliente, o sistema deixa de parecer terceirizado. Um sistema que é "nosso" dá menos vontade de cancelar.</p></div>
+      <div class="decision"><p><strong>Configuração, não desenvolvimento sob medida.</strong> Tudo partiu de configurações padrão que o próprio cliente ajusta. Cada cliente tem a sua versão, e o produto continua sendo um só para manter.</p></div>
+      <div class="decision"><p><strong>Relatório é uma visão, não um arquivo fixo.</strong> Perfis de download com qualquer combinação de campos, e mais de uma visão por cliente.</p></div>
+      <div class="decision"><p><strong>Segurança como valor percebido.</strong> O usuário master cria grupos e restringe telas e funções. Isso gera confiança no produto e ajuda a evitar fraudes em ramos sensíveis, como o farmacêutico.</p></div>
+      <div class="decision"><p><strong>Autonomia depois do treinamento.</strong> O cliente configura tudo sozinho depois do treinamento na implantação, sem depender do nosso time no dia a dia.</p></div>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat"><span class="num"><span data-from="53" data-to="30">30</span>%</span><span class="label">churn anual de clientes (era 53%), comparando fev–set de 2025 com fev–set de 2026</span></div>
+        <div class="stat"><span class="num"><span data-from="0" data-to="3">3</span> frentes</span><span class="label">configuráveis pelo próprio cliente: marca, relatórios e acessos</span></div>
+      </div>
+      <p class="note">A queda do churn está associada a esta frente (personalização + grupos de acesso), junto com as demais melhorias do produto no período.</p>
+    </section>
+
+    <section>
+      <h2>O que aprendi</h2>
+      <p><strong>Retenção também é emoção.</strong> Ver a própria marca no sistema faz o cliente sentir que o produto é dele.</p>
+      <p><strong>Confiança é funcionalidade.</strong> Controle de acesso parece detalhe técnico, mas é o que faz o cliente confiar o dia a dia da operação ao sistema.</p>
+      <p><strong>Configurável escala; sob medida não.</strong> Dar opções padrão ao cliente atendeu necessidades diferentes sem multiplicar o produto.</p>
+    </section>
+
+    <section class="next-case"><a href="internacionalizacao.html">← Internacionalização</a><a href="../index.html#cases">Todos os cases →</a></section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
