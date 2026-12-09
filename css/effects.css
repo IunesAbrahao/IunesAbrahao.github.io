@@ -271,3 +271,10 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   [data-theme="dark"] #ferramentas::before { opacity: .14; }
 }
 @media print { .bg-side::before { display: none; } }
+/* Legibilidade dos textos soltos sobre os fundos com imagem:
+   um halo na cor do fundo da página separa as letras da imagem */
+.bg-side .eyebrow, .bg-side h2, .bg-side h3, .bg-side .lead, .bg-side .plain li {
+  text-shadow: 0 0 1px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 20px var(--bg);
+}
+.bg-side h3 { font-weight: 750; }
+.bg-side .chips li { box-shadow: 0 1px 6px var(--shadow); }
