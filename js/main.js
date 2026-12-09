@@ -114,6 +114,14 @@
     if (!r) return h + "h";
     return h + "h" + (r < 10 ? "0" : "") + r;
   }
+  /* relógios em loop: pausa no valor final e voltam a girar; param fora da tela */
+  var statsVisible = false;
+  function loopClock(v) {
+    clearTimeout(v._loop);
+    v._loop = setTimeout(function () {
+      if (statsVisible) playViz(v); else v.classList.add("waiting");
+    }, 2800);
+  }
   function playViz(v) {
     if (v._busy) return;
     var isClock = v.classList.contains("clock");
@@ -142,7 +150,7 @@
       var ease = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       draw(from + (to - from) * ease);
       if (k < 1) requestAnimationFrame(step);
-      else { v.classList.add("done"); v._busy = false; }
+      else { v.classList.add("done"); v._busy = false; if (isClock) loopClock(v); }
     }
     draw(from);
     setTimeout(function () { requestAnimationFrame(step); }, 250);
@@ -154,9 +162,11 @@
   var drawIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        e.target.classList.add("drawn");
-        $$(".viz", e.target).forEach(playViz);
-        drawIO.unobserve(e.target);
+        if (!e.target.classList.contains("drawn")) { e.target.classList.add("drawn"); $$(".viz", e.target).forEach(playViz); }
+        statsVisible = true;
+        $$(".clock.waiting", e.target).forEach(function (v) { v.classList.remove("waiting"); playViz(v); });
+      } else {
+        statsVisible = false;
       }
     });
   }, { threshold: 0.25 });
