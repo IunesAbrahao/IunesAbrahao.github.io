@@ -43,9 +43,6 @@
 .refino .card.featured:hover, .refino .card.featured:focus-within { border-color: var(--blue); }
 .refino .filters button { border-radius: 8px; }
 
-/* ---------- Protótipo ---------- */
-.refino .proto { background: var(--green-soft); border-color: transparent; }
-
 /* ---------- Trajetória ---------- */
 .refino .story-panel { border-radius: var(--radius); box-shadow: none; }
 .refino .panel-step { color: var(--blue); -webkit-text-stroke: 0; font-size: 3.2rem; }
@@ -97,3 +94,29 @@
 .refino .case-body .stat:nth-child(n) { background: var(--surface); border: 0; border-radius: 0; }
 .refino .case-body .stat + .stat { border-top: 1px solid var(--border); }
 .refino .case-body .stats + p:not(.note) { margin-top: 1rem; }
+
+/* ---------- Publicações: carrossel (conteúdo em js/posts.js) ---------- */
+.posts-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.posts-head h2 { margin: 0; }
+.posts-nav { display: flex; gap: .5rem; }
+.posts-nav[hidden] { display: none; }
+.posts-nav button { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--blue); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.posts-nav button:hover:not(:disabled) { border-color: var(--blue); }
+.posts-nav button:disabled { opacity: .4; cursor: default; }
+.posts { position: relative; list-style: none; margin: 0; padding: 2px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2rem) / 3); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.posts::-webkit-scrollbar { display: none; }
+.post { scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.post .tag { background: none; padding: 0; color: var(--green); font-size: .88rem; font-weight: 600; }
+.post h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.post p { margin: 0; color: var(--muted); }
+.post .more { margin-top: auto; padding-top: .5rem; }
+@media (max-width: 999px) { .posts { grid-auto-columns: calc((100% - 1rem) / 2); } }
+@media (max-width: 640px) { .posts { grid-auto-columns: 86%; } }
+
+/* ---------- Trajetória e competências: textos de apoio ---------- */
+.story-step .bridge { margin-top: .7rem; color: var(--muted); }
+.story-step .bridge strong { color: var(--text, inherit); }
+.skill-note { margin: 0 0 .5rem; color: var(--muted); }
+/* fundo mais suave: agora há frases, não só etiquetas, sobre os logotipos */
+.refino #ferramentas::before { opacity: .09; }
+.refino .skill-note { color: var(--text); }

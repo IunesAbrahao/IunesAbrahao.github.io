@@ -1,1 +1,0 @@
-var e={HOME:`/`,REQUESTER:`/solicitante`,COURIER:`/entregador`,ADMIN:`/admin`,ADMIN_STORES:`/admin/lojas`,ADMIN_COURIERS:`/admin/entregadores`,ADMIN_SETTINGS:`/admin/configuracoes`};export{e as t};
