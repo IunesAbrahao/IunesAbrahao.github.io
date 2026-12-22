@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: 95% menos bugs · Iunes Abrahão Filho</title>
+  <meta name="description" content="Como reduzi em 95% os bugs reportados em um SaaS de logística e levei a correção de cerca de 1 mês para 10 dias em média, com prazo máximo de 15 dias.">
+  <link rel="canonical" href="https://iunesabrahao.github.io/cases/reducao-de-bugs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iunesabrahao.github.io/cases/reducao-de-bugs.html">
+  <meta property="og:title" content="Case: 95% menos bugs e correção em 10 dias, em média">
+  <meta property="og:description" content="Mais de 200 bugs corrigidos, prazo máximo de 15 dias e um fluxo de correção que deixou de disputar espaço com a sprint.">
+  <meta property="og:image" content="https://iunesabrahao.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=20261222b">
+  <link rel="stylesheet" href="../css/effects.css?v=20261222b">
+  <meta name="theme-color" content="#f6f9f8">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">Iunes Abrahão Filho</a><nav class="topnav" aria-label="Seções"><a href="../index.html#cases">Cases</a><a href="../index.html#contato">Contato</a></nav></div></header>
+
+<main id="conteudo">
+<div class="wrap">
+  <section class="case-hero">
+    <!-- ilustração animada do case (estilos em css/effects.css, bloco CASES: ILUSTRAÇÕES) -->
+    <div class="case-art ca-bugs" aria-hidden="true"><svg viewBox="0 0 240 240" focusable="false">
+      <defs><g id="bug"><path class="bg-leg" d="M-7-5l-7-5M-8 1h-8M-7 7l-7 5M7-5l7-5M8 1h8M7 7l7 5M-3-12l-4-6M3-12l4-6"/><ellipse class="bg-body" cy="2" rx="8.5" ry="11"/><circle class="bg-head" cy="-10" r="5"/><path class="bg-line" d="M0-6V12"/></g></defs>
+      <rect class="ca-card" x="30" y="38" width="180" height="138" rx="14"/>
+      <path class="ca-head" d="M30 64V52a14 14 0 0 1 14-14h152a14 14 0 0 1 14 14v12z"/>
+      <circle class="ca-win" cx="46" cy="51" r="3.5"/><circle class="ca-win" cx="58" cy="51" r="3.5"/><circle class="ca-win" cx="70" cy="51" r="3.5"/>
+      <g transform="translate(70 94)"><g class="ca-bug b0"><use href="#bug"/></g><g class="ca-fix f0"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g>
+      <g transform="translate(168 94)"><g class="ca-bug b1"><use href="#bug"/></g><g class="ca-fix f1"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g>
+      <g transform="translate(70 146)"><g class="ca-bug b2"><use href="#bug"/></g><g class="ca-fix f2"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g>
+      <g transform="translate(168 146)"><g class="ca-bug b3"><use href="#bug"/></g><g class="ca-fix f3"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g>
+      <g class="ca-lens"><circle r="22"/><path d="M16 16l15 15"/></g>
+      <path class="ca-track" d="M40 206H200"/>
+      <path class="ca-days" pathLength="1" d="M40 206H200"/>
+    </svg></div>
+    <a class="back" href="../index.html#cases">← Todos os cases</a>
+    <p class="eyebrow">Case 6 · Qualidade e retenção</p>
+    <h1>95% menos bugs, corrigidos em 10 dias</h1>
+    <ul class="case-meta"><li>SaaS B2B · logística last mile</li><li>Active Corp</li><li>Product Owner</li><li>Leitura: 4 min</li></ul>
+    <div class="summary"><dl>
+      <dt>Problema</dt><dd>Um bug simples levava cerca de 1 mês para ser corrigido. A demora era um dos principais motivos de cancelamento dos clientes.</dd>
+      <dt>O que eu fiz</dt><dd>Percebi que os bugs eram muitos, mas pouco complexos. Dediquei 40% da sprint a eles e depois criei um fluxo próprio, com análise por IA e correção fora da sprint.</dd>
+      <dt>Resultado</dt><dd>95% menos bugs, mais de 200 corrigidos, 10 dias em média para corrigir e 15 dias como prazo máximo, para qualquer gravidade.</dd>
+    </dl></div>
+  </section>
+
+  <div class="case-body">
+    <section>
+      <h2>Contexto</h2>
+      <p>Clientes de logística dependem do sistema para a operação do dia. Quando uma tela fecha sozinha ou uma importação falha, a equipe do cliente perde tempo com retrabalho.</p>
+      <p>Ao investigar um churn muito alto, encontrei a demora para corrigir problemas entre os principais motivos de cancelamento. A iniciativa de atacar isso foi minha, e o trabalho foi contínuo, de fevereiro de 2025 a agosto de 2026.</p>
+    </section>
+
+    <section>
+      <h2>Problema</h2>
+      <ul class="plain">
+        <li><strong>Falhas no uso diário:</strong> telas que fechavam sozinhas, botões que não faziam a função correta e transferências de informações que demoravam, não aconteciam ou saíam em duplicidade.</li>
+        <li><strong>Fila longa para problema simples:</strong> eram 10 dias para avaliar o bug, de 3 a 15 dias para ele entrar na próxima sprint e mais 15 dias para a correção.</li>
+        <li><strong>Retrabalho para o cliente:</strong> um deles não conseguia importar as informações do outro sistema que usava para o nosso, e perdia muito tempo refazendo o trabalho.</li>
+        <li><strong>Cancelamentos:</strong> vários clientes cancelaram por causa da demora para uma correção simples.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Como descobri</h2>
+      <ul class="plain">
+        <li><strong>Chamados:</strong> analisei todos os que estavam abertos, de clientes e de usuários internos.</li>
+        <li><strong>Conversa com clientes:</strong> entrei em contato com os clientes grandes, com mais usuários e mais acessos às telas com maior quantidade de problemas.</li>
+        <li><strong>Ligações e visitas:</strong> o feedback direto completou o que os chamados mostravam.</li>
+      </ul>
+      <p class="insight"><strong>A descoberta que mudou tudo:</strong> os bugs eram muitos, mas pouco complexos. Dava para resolvê-los em pouco tempo, com um ganho enorme para as operações dos clientes e menos chamados no suporte.</p>
+    </section>
+
+    <section>
+      <h2>O que mudou no prazo</h2>
+      <div class="lead-time" role="img" aria-label="Antes, cerca de 1 mês: avaliação de 10 dias, espera da sprint de 3 a 15 dias e correção de 15 dias. Depois, média de 10 dias e máximo de 15 dias.">
+        <div class="lt-row">
+          <p class="lt-name">Antes <span>cerca de 1 mês</span></p>
+          <div class="lt-track">
+            <div class="lt-seg s1" style="--d:10"><b>Avaliação</b><span>10 dias</span></div>
+            <div class="lt-seg s2" style="--d:15"><b>Espera da sprint</b><span>3 a 15 dias</span></div>
+            <div class="lt-seg s1" style="--d:15"><b>Correção</b><span>15 dias</span></div>
+          </div>
+        </div>
+        <div class="lt-row">
+          <p class="lt-name">Depois <span>10 dias em média</span></p>
+          <div class="lt-track">
+            <div class="lt-seg a1" style="--d:10"><b>Média</b><span>10 dias</span></div>
+            <div class="lt-seg a2" style="--d:5"></div>
+            <p class="lt-max">no máximo<br><b>15 dias</b></p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Dias corridos, do report do cliente até a correção em produção. As barras de "antes" mostram o limite de cada etapa.</p>
+    </section>
+
+    <section>
+      <h2>Como o novo fluxo funciona</h2>
+      <div class="flow" role="group" aria-label="Novo fluxo de correção de bugs">
+        <div class="flow-col">
+          <h3>Chamado</h3>
+          <ul>
+            <li>Bug tem prioridade sobre os demais chamados</li>
+            <li>Tratado no mesmo dia<small>em vez de 10 dias para avaliar</small></li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-col core">
+          <h3>Análise com IA</h3>
+          <ul>
+            <li>Identifica o problema real por trás do relato</li>
+            <li>Primeiro, o que impede o cliente de usar o sistema</li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-col">
+          <h3>Correção</h3>
+          <ul>
+            <li>Equipe de desenvolvimento atua fora da sprint</li>
+            <li>Vai para produção assim que fica pronta</li>
+          </ul>
+        </div>
+      </div>
+      <p class="flow-loop"><strong>Retorno ao cliente:</strong> quando a nova versão sai, o chamado é respondido e o cliente recebe um e-mail. Um banner na tela inicial do sistema lista as melhorias e os bugs corrigidos na versão.</p>
+    </section>
+
+    <section>
+      <h2>Meu raciocínio</h2>
+      <ul class="plain">
+        <li><strong>Por que os clientes estão saindo?</strong> parti do churn, não dos bugs. A demora nas correções apareceu como um dos principais motivos de cancelamento, e isso transformou qualidade em prioridade de produto.</li>
+        <li><strong>O problema é a dificuldade ou a fila?</strong> a fila. Os bugs eram pouco complexos, mas esperavam avaliação e sprint antes de alguém começar a corrigir.</li>
+        <li><strong>Vale tirar tempo de novidades?</strong> no início, sim. Uma funcionalidade nova não segura um cliente que não consegue importar os próprios dados.</li>
+        <li><strong>O que corrigir primeiro?</strong> tudo o que deixava o sistema sem utilidade para o cliente, como não conseguir acessar ou importar informações.</li>
+        <li><strong>Como não voltar ao ponto de partida?</strong> reduzindo a entrada de bugs novos, com testes melhores e IA na validação de código e nos critérios de aceite.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Meu papel</h2>
+      <ul class="plain">
+        <li><strong>Iniciativa:</strong> identifiquei a relação entre o churn alto e a demora nas correções e propus atacar o problema.</li>
+        <li><strong>Diagnóstico:</strong> analisei os chamados abertos, conversei com os clientes e identifiquei que os bugs eram muitos e pouco complexos.</li>
+        <li><strong>Capacidade do time:</strong> aumentei de 15% para 40% o tempo da sprint dedicado a bugs, com os outros 60% divididos entre melhorias e inovações.</li>
+        <li><strong>Priorização:</strong> defini que os bugs que impediam o cliente de usar o sistema vinham antes de todos os outros.</li>
+        <li><strong>Prevenção:</strong> depois da fase mais intensa, alinhei a equipe para melhorar os testes e evitar que novas funcionalidades trouxessem novos problemas.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Linha do tempo</h2>
+      <ol class="steps timeline">
+        <li><div class="tl-card"><h3>Diagnóstico</h3><p>Análise dos chamados abertos e contato com os clientes mais afetados.</p></div></li>
+        <li><div class="tl-card"><h3>Ação intensiva</h3><p>40% da sprint para bugs, para reduzir o volume o mais rápido possível.</p></div></li>
+        <li><div class="tl-card"><h3>Prevenção</h3><p>QA mais robusto e IA na validação de código e nos critérios de aceite.</p></div></li>
+        <li><div class="tl-card"><h3>Fluxo contínuo</h3><p>Bugs corrigidos fora da sprint, com prazo máximo de 15 dias.</p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Decisões e trade-offs</h2>
+      <ul class="plain">
+        <li><strong>De 15% para 40% da sprint em bugs:</strong> foi a decisão mais difícil. Significava menos espaço para novidades, mas os bugs eram um dos fatores que mais pesavam no churn. Preferi uma ação agressiva no início para estabilizar o sistema o quanto antes.</li>
+        <li><strong>Bug fora da sprint:</strong> com uma equipe tratando os bugs em fluxo próprio, a correção não espera uma data de início nem uma data fixa de entrega. Ficou pronta, vai para produção.</li>
+        <li><strong>Um prazo máximo para qualquer gravidade:</strong> 15 dias corridos virou o prazo mais longo. Um bug menor não fica esquecido só porque não é urgente.</li>
+        <li><strong>IA na triagem:</strong> a análise busca o problema real por trás do relato antes de o chamado chegar aos desenvolvedores.</li>
+        <li><strong>Avisar também faz parte da correção:</strong> resposta no chamado, e-mail e banner na tela inicial mostram ao cliente que o problema dele foi resolvido.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat has-viz"><span class="viz ring" data-ring-from="100" data-ring-to="5" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 100"/><g class="scene s-bugs"><g transform="translate(39 41) scale(.5)"><g class="bugx" style="--i:0"><use href="#bug"/></g></g><g transform="translate(61 41) scale(.5)"><g class="bugx" style="--i:1"><use href="#bug"/></g></g><g transform="translate(39 60) scale(.5)"><g class="bugx" style="--i:2"><use href="#bug"/></g></g><g transform="translate(61 60) scale(.5)"><g><use href="#bug"/></g></g></g></svg></span><span class="num">−<span data-from="0" data-to="95">95</span>%</span><span class="label">de bugs reportados por clientes e usuários internos (fev/2025 a ago/2026)</span></div>
+        <div class="stat has-viz"><span class="viz ring" data-ring-from="100" data-ring-to="33" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 100"/><g class="scene"><rect class="sc-paper" x="33" y="35" width="34" height="32" rx="4"/><path class="sc-calhead" d="M33 43v-4a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v4z"/><path class="sc-rings" d="M42 32v5M58 32v5"/><g class="pop" style="--i:0"><rect class="cell" x="37" y="47" width="4" height="4" rx="1"/><rect class="cell" x="42.5" y="47" width="4" height="4" rx="1"/><rect class="cell" x="48" y="47" width="4" height="4" rx="1"/><rect class="cell" x="53.5" y="47" width="4" height="4" rx="1"/><rect class="cell" x="59" y="47" width="4" height="4" rx="1"/></g><g class="pop" style="--i:1"><rect class="cell" x="37" y="53" width="4" height="4" rx="1"/><rect class="cell" x="42.5" y="53" width="4" height="4" rx="1"/><rect class="cell" x="48" y="53" width="4" height="4" rx="1"/><rect class="cell" x="53.5" y="53" width="4" height="4" rx="1"/><rect class="cell" x="59" y="53" width="4" height="4" rx="1"/></g></g></svg></span><span class="num">1 mês → <span data-from="30" data-to="10">10</span> dias</span><span class="label">tempo médio para corrigir um bug (antes, cerca de 1 mês), com prazo máximo de 15 dias corridos</span></div>
+        <div class="stat has-viz"><span class="viz ring badge" data-ring-from="0" data-ring-to="100" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="r-in" cx="50" cy="50" r="39"/><circle class="r-track" cx="50" cy="50" r="45"/><circle class="r-val" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="0 100"/><g class="scene"><rect class="sc-paper" x="36" y="32" width="28" height="36" rx="3"/><g class="pop" style="--i:0"><path class="sc-arrow" d="M40 41l2 2 3.5-4"/><path class="sc-ink" d="M50 41h10"/></g><g class="pop" style="--i:1"><path class="sc-arrow" d="M40 50l2 2 3.5-4"/><path class="sc-ink" d="M50 50h10"/></g><g class="pop" style="--i:2"><path class="sc-arrow" d="M40 59l2 2 3.5-4"/><path class="sc-ink" d="M50 59h10"/></g></g></svg></span><span class="num">+<span data-from="0" data-to="200">200</span> bugs</span><span class="label">corrigidos no período</span></div>
+      </div>
+      <h3>Ganhos para os clientes</h3>
+      <ul class="plain">
+        <li><strong>Sistema confiável no dia a dia:</strong> menos telas fechando, importações falhando e informações duplicadas, e menos retrabalho na operação.</li>
+        <li><strong>Prazo claro:</strong> qualquer bug é corrigido em até 15 dias corridos, contados do report até a produção.</li>
+        <li><strong>Transparência:</strong> o cliente recebe a resposta no chamado e por e-mail e vê as correções na tela inicial do sistema.</li>
+      </ul>
+      <h3>Ganhos para a empresa</h3>
+      <ul class="plain">
+        <li><strong>Retenção:</strong> a redução de bugs contribuiu para a queda do churn anual de 53% para 30%, comparando fev–set de 2025 com fev–set de 2026, junto com as demais melhorias do produto.</li>
+        <li><strong>Suporte mais leve:</strong> a quantidade de chamados diminuiu e o SLA do suporte melhorou.</li>
+        <li><strong>Mais tempo para inovar:</strong> os bugs deixaram de competir com as sprints, que voltaram a ter espaço para melhorias e inovações.</li>
+        <li><strong>Reconhecimento:</strong> recebemos elogios dos clientes.</li>
+      </ul>
+    </section>
+
+    <section class="next-case"><a href="personalizacao.html">← Personalização e acesso</a><a href="../index.html#cases">Todos os cases →</a></section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Iunes Abrahão Filho · <a href="https://www.linkedin.com/in/iunes-abrahao-filho/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script src="../js/main.js?v=20261222b"></script>
+</body>
+</html>

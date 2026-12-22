@@ -722,3 +722,59 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
 .proto p:last-child { margin: 0; max-width: 60ch; }
 .proto .btn { flex: none; }
 @media (max-width: 719.98px) { .proto { flex-direction: column; align-items: flex-start; } }
+
+/* =========================================================
+   CASE 6: REDUÇÃO DE BUGS
+   ========================================================= */
+.bg-leg { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
+.bg-body, .bg-head { fill: var(--c-before); }
+.bg-line { fill: none; stroke: var(--surface); stroke-width: 1.6; }
+/* ilustração: a lupa passa, o bug some e vira correção; a barra de prazo encolhe */
+.ca-win { fill: var(--surface); opacity: .8; }
+.ca-fix circle { fill: var(--c-after); }
+.ca-fix path { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ca-bug, .ca-fix { transform-origin: center; }
+.ca-bug.b0, .ca-bug.b1, .ca-bug.b2, .ca-fix.f3 { opacity: 0; }
+.case-art .ca-lens { transform-box: view-box; transform-origin: 0 0; transform: translate(168px, 146px); }
+.ca-lens circle { fill: color-mix(in srgb, var(--c-before) 14%, transparent); stroke: var(--text); stroke-width: 4; }
+.ca-lens path { fill: none; stroke: var(--text); stroke-width: 7; stroke-linecap: round; }
+.ca-bugs .ca-track { stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 9; stroke-linecap: round; }
+.ca-days { stroke: var(--c-after); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: .67; }
+@media (prefers-reduced-motion: no-preference) {
+  .ca-bugs .ca-lens { animation: caLens 10s ease-in-out infinite; }
+  .ca-bugs .b0 { animation: caBug0 10s ease-in infinite; } .ca-bugs .f0 { animation: caFix0 10s cubic-bezier(.3,1.5,.5,1) infinite; }
+  .ca-bugs .b1 { animation: caBug1 10s ease-in infinite; } .ca-bugs .f1 { animation: caFix1 10s cubic-bezier(.3,1.5,.5,1) infinite; }
+  .ca-bugs .b2 { animation: caBug2 10s ease-in infinite; } .ca-bugs .f2 { animation: caFix2 10s cubic-bezier(.3,1.5,.5,1) infinite; }
+  .ca-bugs .b3 { animation: caBug3 10s ease-in infinite; } .ca-bugs .f3 { animation: caFix3 10s cubic-bezier(.3,1.5,.5,1) infinite; }
+  .ca-bugs .ca-days { animation: caDays 10s ease-in-out infinite; }
+  .stats.drawn .bugx { animation: bugOut 6s ease-in calc(var(--i) * .6s) infinite; }
+}
+@keyframes caLens { 0%, 4% { transform: translate(120px, 120px); opacity: 0; } 8% { opacity: 1; } 12%, 20% { transform: translate(70px, 94px); } 28%, 36% { transform: translate(168px, 94px); } 44%, 52% { transform: translate(70px, 146px); } 60%, 68% { transform: translate(168px, 146px); opacity: 1; } 76%, 100% { transform: translate(190px, 170px); opacity: 0; } }
+@keyframes caBug0 { 0% { opacity: 0; } 4%, 15% { opacity: 1; transform: none; } 19%, 100% { opacity: 0; transform: scale(.2); } }
+@keyframes caBug1 { 0% { opacity: 0; } 4%, 31% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: scale(.2); } }
+@keyframes caBug2 { 0% { opacity: 0; } 4%, 47% { opacity: 1; transform: none; } 51%, 100% { opacity: 0; transform: scale(.2); } }
+@keyframes caBug3 { 0% { opacity: 0; } 4%, 63% { opacity: 1; transform: none; } 67%, 100% { opacity: 0; transform: scale(.2); } }
+@keyframes caFix0 { 0%, 18% { opacity: 0; transform: scale(.2); } 23%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes caFix1 { 0%, 34% { opacity: 0; transform: scale(.2); } 39%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes caFix2 { 0%, 50% { opacity: 0; transform: scale(.2); } 55%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes caFix3 { 0%, 66% { opacity: 0; transform: scale(.2); } 71%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes caDays { 0%, 14% { stroke-dashoffset: 0; stroke: var(--c-before); } 70%, 92% { stroke-dashoffset: .67; stroke: var(--c-after); } 100% { stroke-dashoffset: 0; stroke: var(--c-before); } }
+@keyframes bugOut { 0% { opacity: 0; } 8%, 35% { opacity: 1; transform: none; } 45%, 100% { opacity: 0; transform: translateY(-6px) scale(.4); } }
+.bugx { transform-box: fill-box; transform-origin: center; }
+/* destaque da descoberta */
+.insight { margin: 1.2rem 0 0; padding: 1rem 1.2rem; background: var(--green-soft); border-left: 4px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0; }
+/* prazo antes e depois: barras em escala de 40 dias */
+.lead-time { display: grid; gap: 1.4rem; margin: 1.2rem 0 .5rem; padding: 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.lt-name { margin: 0 0 .45rem; font-weight: 800; }
+.lt-name span { font-weight: 500; color: var(--muted); margin-left: .35rem; }
+.lt-track { display: flex; align-items: stretch; gap: 2px; min-height: 58px; }
+.lt-seg { flex: 0 0 calc(var(--d) * 2.5% - 2px); min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: .4rem .6rem; font-size: .84rem; line-height: 1.25; }
+.lt-seg.s1 { background: color-mix(in srgb, var(--c-before) 34%, var(--surface)); }
+.lt-seg.s2 { background: color-mix(in srgb, var(--c-before) 16%, var(--surface)); }
+.lt-seg.a1 { background: color-mix(in srgb, var(--c-after) 36%, var(--surface)); }
+.lt-seg.a2 { background: color-mix(in srgb, var(--c-after) 15%, var(--surface)); }
+.lt-seg:first-child { border-radius: 6px 0 0 6px; }
+.lt-row:first-child .lt-seg:last-child, .lt-seg.a2 { border-radius: 0 6px 6px 0; }
+.lt-max { align-self: center; margin: 0 0 0 .6rem; font-size: .84rem; line-height: 1.25; }
+@media (max-width: 519px) { .lead-time { padding: 1rem .8rem; } .lt-seg { padding: .4rem .35rem; font-size: .72rem; } }
+.case-body .stats + h3 { margin-top: 1.6rem; }

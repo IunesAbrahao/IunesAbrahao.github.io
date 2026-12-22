@@ -406,6 +406,31 @@
         g("0 0", '<rect class="kg1" x="126" y="872" width="48" height="66" rx="8"/><circle class="kw" cx="150" cy="896" r="9"/>' + lines(138, 918, [24], 0, "kws")) +
         g("0 0", '<rect class="kw kline" x="182" y="880" width="48" height="66" rx="8"/><circle class="ka1" cx="206" cy="904" r="9"/>' + lines(194, 926, [24], 0, "kls"));
     }
+    if (key === "ca-bugs") {
+      var bug = function (x, y, s, body, leg) {
+        return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><path class="' + leg + '" d="M-14-10l-14-10M-16 2h-16M-14 14l-14 10M14-10l14-10M16 2h16M14 14l14 10M-6-26l-8-12M6-26l8-12"/><circle class="' + body + '" cy="-21" r="10"/><ellipse class="' + body + '" cy="4" rx="17" ry="22"/><path class="kws" d="M0-12V22"/></g>';
+      };
+      var tick = function (x, y) { return '<path class="kg3s" d="M' + x + " " + y + 'l5 5 9-10"/>'; };
+      var rows = "", cells = "";
+      [52, 40, 56, 44].forEach(function (w, i) {
+        rows += '<rect class="' + (i % 2 ? "ka1" : "kg1") + '" x="100" y="' + (464 + i * 34) + '" width="24" height="24" rx="6"/>' + tick(105, 476 + i * 34) + lines(138, 476 + i * 34, [w], 0, "kls");
+      });
+      for (var n = 0; n < 15; n++) cells += '<rect class="' + (n < 10 ? "kg2" : "ka1") + '" x="' + (94 + (n % 5) * 23) + '" y="' + (682 + Math.floor(n / 5) * 22) + '" width="16" height="16" rx="4"/>';
+      return '' +
+        // lupa sobre o bug
+        g("0 0", '<rect class="ka2" x="-9" y="66" width="18" height="70" rx="9" transform="translate(140 110) rotate(-45)"/><circle class="kw kline" cx="140" cy="110" r="70"/><circle class="ka1" cx="140" cy="110" r="57"/>' + bug(140, 114, 1.15, "ka2", "ka3s")) +
+        // tela do sistema com um bug
+        g("0 0", '<rect class="kw kline" x="62" y="250" width="176" height="132" rx="12"/><path class="ka2" d="M62 274v-12a12 12 0 0 1 12-12h152a12 12 0 0 1 12 12v12z"/><circle class="kw" cx="78" cy="262" r="4"/><circle class="kw" cx="91" cy="262" r="4"/><circle class="kw" cx="104" cy="262" r="4"/>' +
+          lines(80, 298, [66, 48, 72, 40], 20, "ka2l") + bug(196, 328, .72, "kg2", "kg2l")) +
+        // prancheta com a lista de correções
+        g("0 0", '<rect class="ka2" x="76" y="426" width="148" height="186" rx="12"/><rect class="kw" x="86" y="440" width="128" height="162" rx="6"/><rect class="kg2" x="122" y="416" width="56" height="22" rx="8"/>' + rows) +
+        // calendário: 10 dias em média, 15 no máximo
+        g("0 0", '<rect class="kw kline" x="82" y="646" width="132" height="110" rx="10"/><path class="kg3" d="M82 670v-14a10 10 0 0 1 10-10h112a10 10 0 0 1 10 10v14z"/>' + cells) +
+        // e-mail avisando o cliente
+        g("0 0", '<g transform="rotate(-5 150 826)"><rect class="kw kline" x="92" y="790" width="112" height="74" rx="6"/><path class="kls" d="M94 794l54 38 54-38"/></g><circle class="kg1" cx="204" cy="856" r="18"/>' + tick(197, 856)) +
+        // escudo: prevenção
+        g("0 0", '<path class="kg1" d="M150 892c14 10 28 14 42 14 0 40-14 62-42 76-28-14-42-36-42-76 14 0 28-4 42-14Z"/><path class="kg3s" d="M134 936l11 11 22-24"/>');
+    }
     return "";
   }
 
@@ -425,6 +450,7 @@
       return '<path class="tg" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/>';
     };
     var scenes = {
+      "ca-bugs": "", // só tem a cena flat lay
       "ca-route":
         '<g class="tm ts">' +
         '<rect x="150" y="430" width="66" height="54" rx="10"/><rect x="246" y="430" width="74" height="54" rx="10"/>' +
