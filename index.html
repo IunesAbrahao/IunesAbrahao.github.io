@@ -21,8 +21,8 @@
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261209k">
-  <link rel="stylesheet" href="css/effects.css?v=20261209k">
+  <link rel="stylesheet" href="css/style.css?v=20261222a">
+  <link rel="stylesheet" href="css/effects.css?v=20261222a">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -35,6 +35,7 @@
     <nav class="topnav" aria-label="Seções">
       <a href="#resultados">Resultados</a>
       <a href="#cases">Cases</a>
+      <a href="#prototipo">Protótipo</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#como-trabalho">Como trabalho</a>
       <a href="#contato">Contato</a>
@@ -149,42 +150,35 @@
         <h3>Roteirização que o cliente quer usar</h3>
         <p>Clientes compravam o sistema para roteirizar e desistiam em 2 ou 3 meses. Redesenhei o core: entregas no mapa, rotas manuais ou automáticas e envio ao motorista em um clique.</p>
         <p class="result">Adoção 35% → 65% · rotas de ~3 h para 5 min</p>
-        <a class="more" href="cases/roteirizacao.html">Ler case (2 min) →</a>
+        <a class="more" href="cases/roteirizacao.html">Ler case (5 min) →</a>
       </article>
       <article class="card" data-tags="ia">
         <span class="tag">IA aplicada</span>
         <h3>Agente de IA para documentação</h3>
         <p>Um GPT que conhece as regras de negócio, escreve histórias, especificações, casos de teste e release notes, e aponta lacunas antes de o documento chegar ao time.</p>
         <p class="result">De 2h para 20min · adotado por outro PO</p>
-        <a class="more" href="cases/agente-ia.html">Ler case (2 min) →</a>
+        <a class="more" href="cases/agente-ia.html">Ler case (4 min) →</a>
       </article>
       <article class="card" data-tags="dados crescimento">
         <span class="tag">Dados · Nova receita</span>
         <h3>Banner no link de rastreio</h3>
         <p>O link de rastreio virou vitrine de promoções para o consumidor final. Lancei em fases, sem arriscar o rastreio, e medi com SQL e Grafana.</p>
-        <p class="result">~3 cliques por banner · um cliente relatou +15% em vendas · argumento de venda B2C</p>
-        <a class="more" href="cases/banner-rastreio.html">Ler case (2 min) →</a>
+        <p class="result">~3 cliques por banner · alguns clientes relataram até +15% em vendas · argumento de venda B2C</p>
+        <a class="more" href="cases/banner-rastreio.html">Ler case (4 min) →</a>
       </article>
       <article class="card" data-tags="crescimento">
         <span class="tag">Expansão</span>
         <h3>Internacionalização em 4 meses</h3>
         <p>Um cliente grande operava em toda a América Latina. Tirei os textos do código, traduzi para inglês e espanhol e adaptei moeda, fuso e código postal por país.</p>
         <p class="result">5 países · 2 novos idiomas · 4 meses · interesse de clientes da Alemanha</p>
-        <a class="more" href="cases/internacionalizacao.html">Ler case (2 min) →</a>
+        <a class="more" href="cases/internacionalizacao.html">Ler case (4 min) →</a>
       </article>
       <article class="card" data-tags="crescimento">
         <span class="tag">Retenção</span>
         <h3>Personalização e controle de acesso</h3>
         <p>O sistema parecia terceirizado. Dei ao cliente a própria marca, relatórios por perfil e grupos de acesso. Tudo configurável por ele, sem desenvolvimento sob medida.</p>
         <p class="result">Associado à queda do churn anual de 53% para 30%</p>
-        <a class="more" href="cases/personalizacao.html">Ler case (2 min) →</a>
-      </article>
-      <article class="card" data-tags="ux">
-        <span class="tag">Protótipo · Teste prático</span>
-        <h3>Chama: contato loja–entregador</h3>
-        <p>Produto fictício de entregas last mile: a loja chama o entregador sem precisar do número pessoal dele. Três perfis, regras de negócio e hipóteses documentadas.</p>
-        <p class="result">Protótipo navegável</p>
-        <a class="more" href="chama/" target="_blank" rel="noopener">Abrir protótipo (nova aba) →</a>
+        <a class="more" href="cases/personalizacao.html">Ler case (4 min) →</a>
       </article>
     </div>
 
@@ -198,6 +192,19 @@
   </div>
 </section>
 
+<!-- ================= PROTÓTIPO (separado dos cases) ================= -->
+<section id="prototipo" aria-labelledby="t-proto">
+  <div class="wrap">
+    <div class="proto reveal">
+      <div>
+        <p class="eyebrow">Protótipo navegável · Teste prático</p>
+        <h2 id="t-proto">Chama: contato loja–entregador</h2>
+        <p>Produto fictício de entregas last mile: a loja chama o entregador sem precisar do número pessoal dele. Três perfis, regras de negócio e hipóteses documentadas.</p>
+      </div>
+      <a class="btn primary" href="chama/" target="_blank" rel="noopener">Abrir protótipo<span class="sr-only"> (abre em nova aba)</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
 <!-- ================= TRAJETÓRIA (muda com a rolagem) ================= -->
 <section id="trajetoria" class="bg-side" aria-labelledby="t-traj">
   <div class="wrap">
@@ -358,6 +365,6 @@
 </footer>
 
 <script src="js/config.js"></script>
-<script src="js/main.js?v=20261209k"></script>
+<script src="js/main.js?v=20261222a"></script>
 </body>
 </html>

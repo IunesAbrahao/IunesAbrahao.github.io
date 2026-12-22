@@ -716,3 +716,9 @@ button.stat:hover .detail, button.stat:focus-visible .detail, button.stat.open .
   .steps.timeline .tl-card::before { left: -10px; top: calc(50% - 7px); border-width: 7px 7px 7px 0; border-style: solid; border-color: transparent var(--c) transparent transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .steps.timeline .tl-card, .steps.timeline li::before { transition: none; } }
+/* ---------- Protótipo: bloco próprio, separado dos cases ---------- */
+.proto { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; padding: clamp(1.4rem, 3vw, 2.2rem); background: linear-gradient(120deg, var(--blue-soft), var(--green-soft)); border: 1px solid var(--border); border-radius: var(--radius); }
+.proto h2 { margin: .2rem 0 .5rem; }
+.proto p:last-child { margin: 0; max-width: 60ch; }
+.proto .btn { flex: none; }
+@media (max-width: 719.98px) { .proto { flex-direction: column; align-items: flex-start; } }
