@@ -23,7 +23,7 @@
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=20261222b">
   <link rel="stylesheet" href="css/effects.css?v=20261222b">
-  <link rel="stylesheet" href="css/refino.css?v=20261222f">
+  <link rel="stylesheet" href="css/refino.css?v=20261222g">
   <meta name="theme-color" content="#f6f9f8">
   <script>(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})()</script>
 </head>
@@ -266,33 +266,73 @@
 <section id="como-trabalho" class="bg-side right" aria-labelledby="t-como">
   <div class="wrap">
     <p class="eyebrow reveal">Como eu trabalho</p>
-    <h2 id="t-como" class="reveal">Da necessidade do cliente à entrega medida</h2>
-    <ol class="steps stagger">
-      <li><h3>Entender</h3><p>Busco a necessidade do cliente, não só a solicitação. Saber qual problema será resolvido é o que define o valor.</p></li>
-      <li><h3>Validar</h3><p>Confirmo com outros clientes, com as áreas internas e com dados (SQL, Grafana, Power BI) antes de priorizar.</p></li>
-      <li><h3>Especificar</h3><p>Escrevo histórias de usuário com regras de negócio e critérios de aceite em BDD (Dado/Quando/Então).</p></li>
-      <li><h3>Entregar e medir</h3><p>Acompanho o desenvolvimento e os testes, escrevo release notes, treino usuários e acompanho a adoção.</p></li>
+    <h2 id="t-como" class="reveal">Do sinal de alerta à versão em produção</h2>
+    <p class="lead reveal">Como conduzi o produto em um SaaS B2B de logística, etapa por etapa, com exemplos reais.</p>
+
+    <!-- EDITE AQUI: as etapas. Cada uma tem o que faço e um exemplo ("Na prática") -->
+    <ol class="ways">
+      <li class="way reveal">
+        <h3>Investigar</h3>
+        <div class="way-body">
+          <p>Começo pelo uso. Muito acesso em algo simples ou pouco acesso em algo essencial é sinal de alerta.</p>
+          <p>Depois vou ver de perto: chamados, visitas a clientes, atendimentos do suporte, gravações de vendas e treinamentos de implantação. É ali que aparece o que o cliente não pede, mas sente falta.</p>
+        </div>
+        <p class="way-ex"><strong>Na prática</strong>Só 35% dos usuários usavam a roteirização, o principal motivo de compra do sistema. <a href="cases/roteirizacao.html">Ver o case</a></p>
+      </li>
+      <li class="way reveal">
+        <h3>Priorizar</h3>
+        <div class="way-body">
+          <p>Peso quantos clientes o problema atinge, o impacto na operação e o esforço para resolver. Vem primeiro o que impede o cliente de trabalhar.</p>
+          <p>Na planning, o time recebe a prioridade junto com o raciocínio por trás dela.</p>
+        </div>
+        <p class="way-ex"><strong>Na prática</strong>Os bugs eram muitos, simples de corrigir e causavam cancelamentos. Passaram de 15% para 40% da sprint. <a href="cases/reducao-de-bugs.html">Ver o case</a></p>
+      </li>
+      <li class="way reveal">
+        <h3>Especificar</h3>
+        <div class="way-body">
+          <blockquote>Uma boa história não descreve um sistema. Descreve uma solução.</blockquote>
+          <p>Quem desenvolve precisa saber qual é o problema, aonde queremos chegar e o que precisa acontecer. Escrevo em BDD, com regras de negócio e critérios de aceite, e uso protótipo para validar antes de construir.</p>
+        </div>
+        <p class="way-ex"><strong>Na prática</strong>Um agente de IA com as regras do negócio aponta lacunas antes de o documento chegar ao time. <a href="cases/agente-ia.html">Ver o case</a></p>
+      </li>
+      <li class="way reveal">
+        <h3>Entregar</h3>
+        <div class="way-body">
+          <p>Sprints de duas semanas e uma versão por sprint: cerca de 26 por ano.</p>
+          <ol class="sprint">
+            <li><strong>Segunda</strong>Planning: o que entra, por que entra e em que ordem.</li>
+            <li><strong>Sexta da 2ª semana</strong>Fechamento: o que fizemos bem e o que melhorar como equipe. Questões individuais, só em particular.</li>
+            <li><strong>Homologação</strong>QA e eu testamos o fluxo. O que faltar volta como prioridade.</li>
+            <li><strong>Até 3 dias</strong>Versão em produção.</li>
+          </ol>
+        </div>
+        <p class="way-ex"><strong>Na prática</strong>Quando o risco é maior, libero em fases. O banner no rastreio passou primeiro por clientes selecionados. <a href="cases/banner-rastreio.html">Ver o case</a></p>
+      </li>
+      <li class="way reveal">
+        <h3>Acompanhar</h3>
+        <div class="way-body">
+          <p>Depois do lançamento, olho o suporte: há mais chamados que o normal? Eles têm relação com as telas e os fluxos que mudaram? Se têm, a correção entra na frente.</p>
+          <p>Se a adoção não vem, descubro o motivo. Se for costume, treino em grupo, por área de atuação. Se for complexidade, simplifico a tela.</p>
+        </div>
+        <p class="way-ex"><strong>Na prática</strong>A nova roteirização saiu com vídeos para os clientes e treinamento interno. A adoção chegou a 65%.</p>
+      </li>
     </ol>
-    <div class="principles stagger">
-      <div class="principle">
-        <h3>Ponte entre cliente e desenvolvimento</h3>
-        <p>Quando entendo o problema, consigo decidir com o time se uma mudança no meio do desenvolvimento faz sentido.</p>
-      </div>
-      <div class="principle">
-        <h3>Escopo e stakeholders</h3>
-        <p>Pedido fora do escopo ganha uma alternativa paliativa, no próprio sistema ou num relatório simples. Em paralelo, o pedido vai para o backlog e é validado com outros clientes e com o mercado. Se continuar inviável, realinho o escopo ou avalio um projeto separado.</p>
-      </div>
-      <div class="principle">
-        <h3>Adoção e resistência à mudança</h3>
-        <p>Primeiro descubro o motivo real. Se for <strong>costume</strong>, faço treinamento interativo em grupo, toda semana, por um mês. Se for <strong>complexidade</strong>, corto etapas e telas e mostro resultados úteis logo na tela inicial.</p>
-      </div>
-      <div class="principle">
-        <h3>Treinamento em escala</h3>
-        <p>Divido os usuários por área de atuação e faço treinamentos curtos, focados só no que cada grupo usa.</p>
-      </div>
-      <div class="principle">
-        <h3>IA no trabalho de produto</h3>
-        <p>Uso IA para refinar histórias, gerar documentação e validar processos de ponta a ponta contra documentos oficiais, como leis e regras. Ambiguidades e riscos vão para a gestão decidir.</p>
+
+    <div class="choices">
+      <article class="no-story reveal">
+        <h3>Um “não” que protegeu o produto</h3>
+        <p>Um cliente pediu um chat com o motorista dentro do aplicativo de entregas. Eu recusei.</p>
+        <dl>
+          <dt>O propósito</dt><dd>O aplicativo existe para ser simples: poucas opções para o motorista escolher e marcar se a entrega foi feita ou não.</dd>
+          <dt>O risco</dt><dd>Informações importantes iriam para a conversa, fora do padrão. Relatórios, controles e comprovantes de entrega perderiam confiança.</dd>
+          <dt>O custo</dt><dd>Muitas horas de desenvolvimento para um chat que ainda ficaria longe de aplicativos feitos para isso, como o WhatsApp.</dd>
+        </dl>
+      </article>
+      <div class="choices-side reveal">
+        <h3>Roadmap com foco</h3>
+        <p>Parto dos pedidos de clientes e da análise de concorrentes. O critério é inovar sem perder o propósito do sistema, atender melhor quem já é cliente e usar IA para automatizar processos padronizados.</p>
+        <h3>Quando o pedido não cabe agora</h3>
+        <p>Ofereço uma alternativa simples, no próprio sistema ou em um relatório. O pedido vai para o backlog e eu o valido com outros clientes e com o mercado.</p>
       </div>
     </div>
   </div>

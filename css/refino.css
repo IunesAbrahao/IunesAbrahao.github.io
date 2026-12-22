@@ -49,18 +49,35 @@
 .refino .panel-take strong, .refino .story-step .when { font-size: .9rem; text-transform: none; letter-spacing: 0; }
 .refino .story-step { border-left-width: 2px; border-radius: 0; }
 
-/* ---------- Como eu trabalho: nada aqui é clicável, então nada se mexe ---------- */
-.refino .steps li:hover { transform: none; box-shadow: none; border-color: var(--border); }
-.refino #como-trabalho .principle {
-  border-left: 0; border-radius: var(--radius); padding: 1.1rem 1.2rem;
-  background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.refino .principle:hover { transform: none; }
+/* ---------- Como eu trabalho: etapas em linhas, com exemplo ao lado ---------- */
+.ways { list-style: none; counter-reset: w; margin: 1.8rem 0 0; padding: 0; background: color-mix(in srgb, var(--surface) 93%, transparent); border: 1px solid var(--border); border-radius: var(--radius); }
+.way { counter-increment: w; display: grid; gap: .8rem; padding: 1.4rem; margin: 0; }
+.way + .way { border-top: 1px solid var(--border); }
+.way h3 { margin: 0; font-size: 1.25rem; }
+.way h3::before { content: counter(w); color: var(--blue); margin-right: .6rem; font-variant-numeric: tabular-nums; }
+.way-body p { margin: 0 0 .6rem; }
+.way-body p:last-child { margin-bottom: 0; }
+.way blockquote { margin: 0 0 .7rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; color: var(--blue); }
+.way-ex { margin: 0; color: var(--muted); font-size: .97rem; }
+.way-ex strong { display: block; color: var(--green); font-size: .9rem; }
+.way-ex a { white-space: nowrap; }
+.sprint { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.sprint li { margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--blue); font-size: .95rem; }
+.sprint strong { display: block; }
+.choices { display: grid; gap: 1rem; margin-top: 1rem; }
+.no-story { background: var(--blue-soft); border-radius: var(--radius); padding: 1.6rem; }
+.no-story h3 { margin: 0 0 .5rem; font-size: 1.35rem; }
+.no-story dl { margin: 1rem 0 0; display: grid; gap: .2rem 1.2rem; }
+.no-story dt { font-weight: 700; }
+.no-story dd { margin: 0 0 .6rem; }
+.choices-side { background: color-mix(in srgb, var(--surface) 93%, transparent); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
+.choices-side h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.choices-side p { margin: 0 0 1.2rem; }
+.choices-side p:last-child { margin-bottom: 0; }
+@media (min-width: 640px) { .no-story dl { grid-template-columns: 7rem 1fr; } .sprint { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) {
-  /* 5 princípios: 2 em cima e 3 embaixo, sem buraco no fim */
-  .refino .principles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .refino .principle { grid-column: span 2; }
-  .refino .principle:nth-child(-n+2) { grid-column: span 3; }
+  .way { grid-template-columns: 10rem minmax(0, 1fr) 17rem; gap: 2rem; padding: 1.6rem 1.8rem; }
+  .choices { grid-template-columns: 1.6fr 1fr; }
 }
 
 /* ---------- Ferramentas ---------- */
