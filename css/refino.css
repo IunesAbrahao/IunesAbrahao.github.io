@@ -1,0 +1,99 @@
+/* =========================================================
+   Refino visual de todas as páginas: menos enfeite repetido, mais hierarquia.
+   Para voltar ao visual anterior, remova o <link> deste arquivo das páginas.
+   Cantos: 10px em blocos, 8px em botões, 6px em etiquetas.
+   ========================================================= */
+.refino { --radius: 10px; }
+
+/* ---------- Rótulo de seção: só onde o título não diz o assunto ---------- */
+.refino .eyebrow { font-size: .95rem; font-weight: 650; letter-spacing: 0; text-transform: none; margin-bottom: .35rem; }
+
+/* ---------- Entrada discreta, sem efeito cascata ---------- */
+.refino.refino .reveal { transition: opacity .35s ease; transition-delay: 0s; transform: none; }
+
+/* ---------- Topo e hero ---------- */
+.refino .progress { background: var(--blue); }
+.refino .hero::before, .refino .hero::after { content: none; }
+.refino .meta { gap: .2rem 0; }
+.refino .meta li { background: none; border: 0; border-radius: 0; padding: 0; font-size: .95rem; }
+.refino .meta li:not(:last-child)::after { content: "·"; margin: 0 .55rem; }
+.refino .btn { border-radius: 8px; }
+.refino .btn:hover { transform: none; box-shadow: none; }
+
+/* ---------- Resultados: um painel só, dividido por linhas ---------- */
+#resultados.has-art .stats {
+  gap: 1px; background: none; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+#resultados.has-art .stat:nth-child(n) {
+  background: color-mix(in srgb, var(--surface) 80%, transparent); border: 0; border-radius: 0; padding: 1.5rem; box-shadow: 0 0 0 1px var(--border);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#resultados button.stat:hover, #resultados button.stat:focus-visible, #resultados button.stat.open { transform: none; }
+#resultados .stat:focus-visible { outline-offset: -4px; }
+#resultados .stat .detail { border-left: 0; padding: 1.2rem 1.5rem; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#resultados .stat .detail strong { font-size: .9rem; text-transform: none; letter-spacing: 0; }
+
+/* ---------- Cases: seis cards do mesmo tamanho ---------- */
+.refino .card { padding: 1.4rem; }
+.refino .card::before { content: none; }
+.refino .card:hover, .refino .card:focus-within { transform: none; box-shadow: 0 4px 14px var(--shadow); }
+.refino .card:hover .more { letter-spacing: 0; }
+.refino .card .tag { background: none; padding: 0; border-radius: 0; font-size: .88rem; font-weight: 600; }
+.refino .card.featured { border-width: 1px; border-color: var(--border); }
+.refino .card.featured:hover, .refino .card.featured:focus-within { border-color: var(--blue); }
+.refino .filters button { border-radius: 8px; }
+
+/* ---------- Protótipo ---------- */
+.refino .proto { background: var(--green-soft); border-color: transparent; }
+
+/* ---------- Trajetória ---------- */
+.refino .story-panel { border-radius: var(--radius); box-shadow: none; }
+.refino .panel-step { color: var(--blue); -webkit-text-stroke: 0; font-size: 3.2rem; }
+.refino .panel-take strong, .refino .story-step .when { font-size: .9rem; text-transform: none; letter-spacing: 0; }
+.refino .story-step { border-left-width: 2px; border-radius: 0; }
+
+/* ---------- Como eu trabalho: nada aqui é clicável, então nada se mexe ---------- */
+.refino .steps li:hover { transform: none; box-shadow: none; border-color: var(--border); }
+.refino #como-trabalho .principle {
+  border-left: 0; border-radius: var(--radius); padding: 1.1rem 1.2rem;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.refino .principle:hover { transform: none; }
+@media (min-width: 1000px) {
+  /* 5 princípios: 2 em cima e 3 embaixo, sem buraco no fim */
+  .refino .principles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .refino .principle { grid-column: span 2; }
+  .refino .principle:nth-child(-n+2) { grid-column: span 3; }
+}
+
+/* ---------- Ferramentas ---------- */
+.refino .chips { gap: .4rem; }
+.refino .chips li { border-radius: 6px; padding: .22rem .6rem; box-shadow: none; }
+.refino .chips li:hover { transform: none; border-color: var(--border); background: var(--surface); }
+
+/* ---------- Contato ---------- */
+.refino .contact { text-align: left; padding: clamp(1.5rem, 4vw, 2.6rem); }
+.refino .contact .btns { justify-content: flex-start; }
+
+/* =========================================================
+   PÁGINAS DE CASE
+   ========================================================= */
+.refino .case-meta { gap: .2rem 0; }
+.refino .case-meta li { background: none; color: var(--muted); padding: 0; border-radius: 0; font-size: .95rem; font-weight: 500; }
+.refino .case-meta li:not(:last-child)::after { content: "·"; margin: 0 .55rem; }
+.refino .summary { border-left: 1px solid var(--border); }
+.refino .summary dt { font-size: .95rem; font-weight: 700; text-transform: none; letter-spacing: 0; }
+/* títulos pequenos em caixa normal */
+.refino :is(.flow-col h3, .mock-panel h3, .tabs-demo h4, .countries th, .perm th, .toc p) { text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.refino .insight { border-left: 0; border-radius: var(--radius); }
+.refino .flow-loop { border: 1px solid var(--border); background: var(--surface); }
+.refino .flow-col.core { border-width: 1px; }
+.refino .steps.timeline .tl-card:hover { transform: none; box-shadow: none; }
+.refino .lang-switch { border-radius: 10px; }
+.refino .lang-switch button, .refino .demo-actions span { border-radius: 8px; }
+.refino .compare .lbl { border-radius: 6px; }
+/* resultados do case: um painel dividido por linhas, como na página inicial */
+.refino .case-body .stats { gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.refino .case-body .stat:nth-child(n) { background: var(--surface); border: 0; border-radius: 0; }
+.refino .case-body .stat + .stat { border-top: 1px solid var(--border); }
+.refino .case-body .stats + p:not(.note) { margin-top: 1rem; }
